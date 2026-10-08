@@ -1,0 +1,136 @@
+/* =========================================================
+   ESTILOS: DROPDOWN DE PERFIL EN HEADER (PREMIUM)
+   ========================================================= */
+
+.profileWidgetContainer {
+    position: relative;
+    display: inline-block;
+}
+
+/* LA TARJETA FLOTANTE (DROPDOWN MENU) */
+.dropdownMenu {
+    position: absolute;
+    top: 52px; /* Desplazamiento perfecto debajo del Header */
+    right: 0; /* Alineado magnéticamente al borde derecho */
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    width: 280px;
+    box-shadow: var(--shadow-md);
+    z-index: 10000; /* Por encima de cualquier elemento scrollable */
+    display: flex;
+    flex-direction: column;
+    animation: dropdownFadeIn 180ms ease-out forwards;
+}
+
+/* 1. SECCIÓN DE BIENVENIDA / MINI HERO */
+.userBrief {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--color-border);
+
+    .briefAvatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .textMeta {
+        display: flex;
+        flex-direction: column;
+
+        .name {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--color-text);
+        }
+
+        .tierBadge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            background: var(--color-primary-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+            width: max-content;
+            margin-top: 2px;
+        }
+    }
+}
+
+/* 2. ENLACES Y ACCIONES DEL MENÚ */
+.menuList {
+    list-style: none;
+    padding: 6px 0;
+}
+
+.menuItem {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transition);
+
+    &:hover,
+    &:focus-visible {
+        background: var(--color-background-subtle);
+        outline: none;
+    }
+
+    .iconWrapper {
+        color: var(--color-text-secondary);
+        display: flex;
+        align-items: center;
+    }
+}
+
+/* El botón estrella: Cambiar a modo negocio 🔄 */
+.switchRoleItem {
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    background: var(--color-primary-light);
+    margin: 4px 8px;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+
+    &:hover {
+        background: #e0d8fe;
+    }
+
+    .iconWrapper {
+        color: var(--color-primary);
+    }
+}
+
+/* Opción destructiva de salida */
+.logoutItem {
+    border-top: 1px solid var(--color-border);
+    margin-top: 4px;
+    padding-top: 12px;
+
+    .iconWrapper {
+        color: #ef4444;
+    }
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

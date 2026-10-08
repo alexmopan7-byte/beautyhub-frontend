@@ -1,0 +1,118 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248, 247, 252, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(236, 233, 241, 0.8);
+}
+
+.headerContent {
+    /* 1. Estilo por defecto: MÓVIL (Pantallas de 0px a 640px) */
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    /* 2. Escalado para TABLET/DESKTOP (Pantallas mayores a 640px) */
+    @media (min-width: 641px) {
+        min-height: 76px;
+    }
+}
+
+/* ---------------- Logo ---------------- */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+}
+
+.logoIcon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(135deg, var(--color-primary), #a855f7);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.logo span {
+    color: var(--color-primary);
+}
+
+.logo:hover .logoIcon {
+    transform: rotate(90deg);
+}
+
+/* ---------------- Ubicación ---------------- */
+
+.location {
+    /* 1. Estilo por defecto: MÓVIL -> Oculto por defecto */
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-style: normal;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+
+    /* 2. Escalado para TABLET/DESKTOP -> Aparece cuando hay espacio suficiente */
+    @media (min-width: 641px) {
+        display: flex;
+    }
+}
+
+.location strong {
+    color: var(--color-text);
+}
+
+.locationIcon {
+    width: 18px;
+    height: 18px;
+    color: #ff4757;
+    flex-shrink: 0;
+}
+
+/* ---------------- Perfil ---------------- */
+
+.profileButton {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.profileButtonIcon {
+    width: 24px;
+    height: 24px;
+}
+
+.profileButton:hover {
+    background-color: var(--color-background-subtle);
+    box-shadow: var(--shadow-md);
+    transform: scale(1.05);
+}
+
+.profileButtonIcon:active {
+    transform: scale(0.96);
+}
+
+/* 🔑 CLASE NUEVA: Para agrupar las acciones del usuario de forma simétrica */
+.rightActionsBlock {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Separación milimétrica constante entre la campana y el avatar */
+}

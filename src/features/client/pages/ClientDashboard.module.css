@@ -1,0 +1,63 @@
+/* ==========================================================================
+   ENFOQUE MOBILE-FIRST (Estilos base para pantallas móviles)
+   ========================================================================== */
+
+.section {
+    padding-block: 40px; /* Reducido por defecto para móviles */
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center; /* Centrado por defecto en móviles */
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.sectionTitle {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    letter-spacing: -0.035em;
+    color: var(--color-text);
+}
+
+.sectionSubtitle {
+    margin-top: 5px;
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+}
+
+.sectionLink {
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    transition: color var(--transition, 0.2s ease);
+
+    &:hover {
+        color: var(--color-primary, #1d4ed8);
+    }
+
+    &:hover .sectionLinkIcon {
+        transform: translateX(4px);
+    }
+}
+
+.sectionLinkIcon {
+    transition: transform var(--transition, 0.2s ease);
+}
+
+/* ==========================================================================
+   BREAKPOINTS (Estilos para pantallas más grandes)
+   ========================================================================== */
+
+/* Dispositivos medianos en adelante (Tablets / Desktops) */
+@media (min-width: 641px) {
+    .section {
+        padding-block: 55px; /* Crece el espaciado en pantallas grandes */
+    }
+
+    .sectionHeader {
+        align-items: flex-end; /* Cambia la alineación al final solo en pantallas grandes */
+    }
+}

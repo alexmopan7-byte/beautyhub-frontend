@@ -1,0 +1,106 @@
+/* src/features/client/components/AppointmentCard.module.css */
+
+.appointmentCard {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+
+    .salonName {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--color-text);
+    }
+    .serviceName {
+        font-size: 14px;
+        color: var(--color-text-secondary);
+        margin-top: 2px;
+    }
+}
+
+/* BADGES SEMÁNTICOS DE ESTADO */
+.statusBadge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badgeConfirmada {
+    background-color: #dcfce7;
+    color: var(--color-success, #16a34a);
+}
+.badgePendiente {
+    background-color: #fef3c7;
+    color: var(--color-warning, #d97706);
+}
+.badgeCompletada {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+/* BLOQUE DE DETALLES TÉCNICOS */
+.cardDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--color-background-subtle, #f8f7fc);
+    padding: 14px;
+    border-radius: var(--radius-md);
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+}
+
+.detailRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    strong {
+        color: var(--color-text);
+        font-weight: 600;
+    }
+}
+
+.cardActions {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.actionButton {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BOTÓN UBICACIÓN ACTIVADO 🟢 */
+.btnLocationConfirmada {
+    background-color: var(--color-primary) !important;
+    color: #ffffff !important;
+    &:hover,
+    &:focus-visible {
+        background-color: var(--color-primary-dark, #5b21b6) !important;
+    }
+}
+
+/* BOTÓN UBICACIÓN BLOQUEADO 🟡 */
+.btnLocationPendiente {
+    background-color: var(--color-background-subtle, #f8f7fc) !important;
+    color: var(--color-text-secondary) !important;
+    cursor: not-allowed !important;
+    pointer-events: none;
+}

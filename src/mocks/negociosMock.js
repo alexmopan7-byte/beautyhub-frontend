@@ -1,0 +1,76 @@
+// src/mocks/salonsMock.js
+
+export const NEGOCIOS_MOCK = [
+    {
+        id: "salon-1",
+        nombre: "Studio de Belleza Lumina",
+        categoria: ["Peluquería & Tratamientos", "Colorimetria"], // 🔑 Agregado para que funcione la barra de filtros
+        destacado: "Balayage + Hidratación Profunda", // 🔑 Agregado para que funcione el buscador
+        zona: "San Fernando",
+        distancia: "1.2 km",
+        precio: 45000, // 🔑 Cambiado a Número puro para que sea compatible con .toLocaleString()
+        badgeText: "Más valorado",
+        calificacion: "4.9",
+        foto: "https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=500&auto=format&fit=crop&q=60",
+    },
+    {
+        id: "salon-2",
+        nombre: "Barbería El Imperio",
+        categoria: "Barbería",
+        destacado: "Corte de Autor + Ritual de Toalla Caliente",
+        zona: "El Peñón",
+        distancia: "2.5 km",
+        precio: 35000,
+        badgeText: "Popular",
+        calificacion: "4.7",
+        foto: "https://images.unsplash.com/photo-1678356164573-9a534fe43958?w=500&auto=format&fit=crop&q=60",
+    },
+    {
+        id: "salon-3",
+        nombre: "Sorella Hair & Spa",
+        categoria: "Bienestar & Masajes",
+        destacado: "Keratina Orgánica + Brillo de Seda",
+        zona: "Ciudad Jardín",
+        distancia: "4.1 km",
+        precio: 70000,
+        badgeText: "Premium",
+        calificacion: "5.0",
+        foto: "https://images.unsplash.com/photo-1596178060671-7a80dc8059ea?w=500&auto=format&fit=crop&q=60",
+    },
+    {
+        id: "salon-4",
+        nombre: "Steetic fantasy",
+        categoria: ["Bienestar & Masajes", "Estética facial"],
+        destacado: "Masaje de Relajación Volcánico + Piedras Calientes",
+        zona: "Granada",
+        distancia: "0.8 km",
+        precio: 55000,
+        badgeText: "Nuevo",
+        calificacion: "4.6",
+        foto: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500&auto=format&fit=crop&q=60",
+    },
+    {
+        id: "salon-5",
+        nombre: "Cavalera tattoo and piercing",
+        categoria: "Tatuajes & Piercing", // Puedes crear una categoría "Tatuajes" o asociarlo a estética
+        destacado: "Tatuaje Blackwork Personalizado",
+        zona: "Versalles",
+        distancia: "3.0 km",
+        precio: 28000,
+        badgeText: null,
+        calificacion: "4.4",
+        foto: "https://images.unsplash.com/photo-1760877611905-0f885a3ce551?w=500&auto=format&fit=crop&q=60",
+    },
+    {
+        id: "salon-6",
+        nombre: "Aura Concept Salón",
+        categoria: ["Cejas & Pestañas", "Estética de Uñas"],
+        destacado: "Extensiones de Cabello Natural",
+        zona: "Pance",
+        distancia: "5.3 km",
+        precio: 90000,
+        badgeText: "Tendencia",
+        calificacion: "4.8",
+        foto: "https://images.unsplash.com/photo-1675034743339-0b0747047727?w=500&auto=format&fit=crop&q=60",
+    },
+];

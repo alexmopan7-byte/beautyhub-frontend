@@ -1,0 +1,79 @@
+/* src/features/client/pages/AppointmentPage.module.css */
+
+.appointmentsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 20px;
+}
+
+.pageTitle {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+/* SISTEMA DE PESTAÑAS (TABS) SUPERIOR */
+.tabsHeader {
+    display: flex;
+    border-bottom: 2px solid var(--color-border);
+    width: 100%;
+}
+
+.tabButton {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    text-align: center;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    transition:
+        color var(--transition),
+        border-color var(--transition);
+
+    &:hover {
+        color: var(--color-primary);
+    }
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        border-radius: var(--radius-sm);
+    }
+}
+
+.tabButtonActive {
+    color: var(--color-primary) !important;
+    border-bottom-color: var(--color-primary) !important;
+}
+
+/* CONTENEDOR DE LA GRILLA RESPONSIVE */
+.listWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.emptyState {
+    text-align: center;
+    color: var(--color-text-secondary);
+    padding: 40px 16px;
+    font-size: 15px;
+}
+
+@media (min-width: 768px) {
+    .listWrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+    }
+
+    .emptyState {
+        grid-column: 1 / -1;
+        font-size: 16px;
+        padding: 60px 16px;
+    }
+}

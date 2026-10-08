@@ -1,0 +1,36 @@
+/* Tarjeta para renderizar cada método de pago */
+.paymentCard {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Bloque interno de la información de la tarjeta */
+.cardInfoBlock {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .cardDetails {
+        p:first-child {
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .expiryText {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+    }
+}
+
+/* Insignia para la tarjeta principal */
+.principalBadge {
+    font-size: 11px;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+}

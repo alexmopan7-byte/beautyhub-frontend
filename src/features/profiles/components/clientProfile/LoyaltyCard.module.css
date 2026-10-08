@@ -1,0 +1,75 @@
+/* =========================================================
+   ESTILOS: LOYALTY CARD
+   ========================================================= */
+
+.pointsCard {
+    background: linear-gradient(135deg, #1e1b4b, var(--color-primary-dark));
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+
+    .pointsHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+
+        .pointsTitle {
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+
+        .tierBadge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 700;
+            backdrop-filter: blur(4px);
+        }
+    }
+
+    .pointsRow {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 12px;
+
+        .number {
+            font-size: 36px;
+            font-weight: 800;
+        }
+        .moneyEquivalent {
+            font-size: 14px;
+            opacity: 0.9;
+            background: rgba(22, 163, 74, 0.25);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-success);
+        }
+    }
+
+    .progressBarWrapper {
+        background: rgba(255, 255, 255, 0.12);
+        height: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+
+        .progressBar {
+            height: 100%;
+            background: linear-gradient(90deg, #a78bfa, #f472b6);
+            border-radius: 4px;
+            transition: width 0.5s ease-out;
+        }
+    }
+
+    .progressText {
+        font-size: 12px;
+        opacity: 0.7;
+    }
+}

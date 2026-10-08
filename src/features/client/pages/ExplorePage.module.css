@@ -1,0 +1,40 @@
+.exploreContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 20px;
+}
+
+.resultsGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .resultsGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 24px;
+    }
+}
+
+/* 🔑 NUEVA CLASE: Mensaje de "Sin Resultados" (Mobile First) */
+.emptyStateText {
+    text-align: center;
+    color: var(--color-text-secondary);
+    margin-block: 40px;
+    font-size: 15px;
+    width: 100%;
+}
+
+/* 🖥️ ESCALADO RESPONSIVE: Rompe el Grid en pantallas grandes (desde 768px) */
+@media (min-width: 768px) {
+    .emptyStateText {
+        /* Fuerza al texto a expandirse a lo largo de TODO el ancho del Grid, 
+           logrando que quede perfectamente centrado en la pantalla */
+        grid-column: 1 / -1;
+        font-size: 16px;
+        margin-block: 60px; /* Un poco más de aire en pantallas de escritorio */
+    }
+}

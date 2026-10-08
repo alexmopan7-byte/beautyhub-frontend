@@ -1,0 +1,38 @@
+/* src/features/client/components/AppointmentTabs.module.css */
+
+.tabsHeader {
+    display: flex;
+    border-bottom: 2px solid var(--color-border);
+    width: 100%;
+}
+
+.tabButton {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    text-align: center;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    transition:
+        color var(--transition),
+        border-color var(--transition);
+
+    &:hover {
+        color: var(--color-primary);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        border-radius: var(--radius-sm);
+    }
+}
+
+.tabButtonActive {
+    color: var(--color-primary) !important;
+    border-bottom-color: var(--color-primary) !important;
+}

@@ -1,0 +1,54 @@
+/* =========================================================
+   ESTILOS EXCLUSIVOS: HISTORIAL DE PAGOS Y RECIBOS (MOBILE FIRST)
+   ========================================================= */
+
+/* Mensaje que aparece cuando la lista de facturas está vacía */
+.emptyState {
+    color: var(--color-text-secondary);
+    text-align: center;
+    padding: 16px;
+}
+
+/* Modificador horizontal para la tarjeta del recibo */
+.receiptCard {
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Detalles informativos del servicio y local */
+.receiptDetails {
+    .serviceName {
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    .metaInfo {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+    }
+}
+
+/* Bloque derecho que agrupa el precio y el botón de descarga */
+.receiptActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .priceTag {
+        font-weight: 700;
+        color: var(--color-primary);
+    }
+}
+
+/* Botón circular e icónico exclusivo para descargar el PDF */
+.downloadButton {
+    padding: 8px;
+    border-radius: 50% !important;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+}

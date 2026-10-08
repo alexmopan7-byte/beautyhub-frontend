@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Componente de Cita Premium (Mobile First por defecto)
+   ========================================================================== */
+
+.appointment {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate; /* Crea un contexto de renderizado interno para evitar bugs visuales con z-index */
+
+    /* Espaciados y Bordes Modernos */
+    padding: clamp(1.5rem, 5vw, 2.25rem);
+    border-radius: var(--radius-xl, 24px);
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Borde sutil que aporta volumen premium */
+
+    /* Colores e Identidad Predefinidos */
+    background: linear-gradient(135deg, #24143f 0%, #4c1d95 100%);
+    color: #ffffff;
+
+    /* Sombras Tridimensionales Suaves */
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 20px 45px rgba(76, 29, 149, 0.25);
+
+    /* Preparación para Microinteracciones Eficientes */
+    will-change: transform, box-shadow;
+    transition:
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Efecto Avanzado de Tarjeta Flotante */
+.appointment:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 25px 55px rgba(76, 29, 149, 0.35);
+}
+
+/* Esfera Decorativa Innovadora (Efecto Glassmorphism / Vidrio Traslúcido) */
+.appointment::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 260px;
+    height: 260px;
+    right: -60px;
+    top: -90px;
+    border-radius: 50%;
+
+    /* Gradiente con desenfoque de fondo para un look moderno de UI de Apple/Stripe */
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+
+    /* Animación orgánica sutil */
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reacción de la esfera cuando el usuario interactúa con la tarjeta */
+.appointment:hover::after {
+    transform: scale(1.1) translate(-10px, 10px);
+}
+
+.appointmentContent {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ==========================================================================
+   Elementos de Texto e Iconos
+   ========================================================================== */
+
+.appointmentTextGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.appointmentLabel {
+    color: #d8c7f5;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em; /* Mayor tracking para un look editorial/premium */
+    margin: 0;
+}
+
+.appointmentTitle {
+    margin: 0.5rem 0 1rem 0;
+    font-size: clamp(
+        1.35rem,
+        4vw,
+        1.75rem
+    ); /* Tipografía fluida que se adapta al dispositivo */
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.appointmentInfoRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 0.6rem;
+}
+
+.icon {
+    color: #d8c7f5;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+/* Animación sutil de los iconos al hacer hover general */
+.appointment:hover .icon {
+    transform: scale(1.08);
+}
+
+.appointmentInfo {
+    color: #d8c7f5;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   Botón de Acción Premium
+   ========================================================================== */
+
+.appointmentButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border-radius: 14px; /* Bordes ligeramente más suaves */
+
+    background-color: #ffffff;
+    color: var(--color-primary-dark, #24143f);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+
+    /* Transiciones fluidas */
+    will-change: background-color, box-shadow;
+    transition:
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Estados de Interacción */
+.appointmentButton:hover {
+    background-color: #f3e8ff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.appointmentButton:active {
+    transform: translateY(0);
+}
+
+.appointmentButton:focus-visible {
+    outline: 3px solid #c084fc;
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Media Queries (Escritorio / Tablets Grandes)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+    .appointmentContent {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3rem;
+    }
+
+    .appointmentButton {
+        width: auto; /* El botón recupera su tamaño natural en pantallas grandes */
+        min-width: 140px;
+        padding: 0.85rem 2rem;
+    }
+
+    .appointmentTitle {
+        margin-bottom: 1.25rem;
+    }
+}

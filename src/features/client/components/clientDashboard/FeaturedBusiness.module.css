@@ -1,0 +1,20 @@
+/* =========================================================
+   TARJETAS DE PELUQUERÍAS - ENFOQUE MOBILE-FIRST
+   ========================================================= */
+
+/* Contenedor de la lista (Grid de salones) */
+.salons {
+    display: grid;
+    grid-template-columns: 1fr; /* Móvil por defecto */
+    gap: 22px;
+
+    /*Tablet*/
+    @media (min-width: 641px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Escritorio en adelante */
+    @media (min-width: 901px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
