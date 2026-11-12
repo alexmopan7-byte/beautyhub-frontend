@@ -25,12 +25,11 @@
 /* ---------------- Logo ---------------- */
 
 .logo {
+    min-width: 0;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    gap: 9px;
+    color: var(--color-text);
     text-decoration: none;
 }
 
@@ -46,7 +45,14 @@
     transition: transform 0.3s ease;
 }
 
-.logo span {
+.logoName {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+}
+
+.logoName span {
     color: var(--color-primary);
 }
 

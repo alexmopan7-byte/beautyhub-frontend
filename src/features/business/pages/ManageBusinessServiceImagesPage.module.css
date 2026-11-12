@@ -1,0 +1,45 @@
+.page {
+    width: 100%;
+    min-height: 100%;
+    padding: 24px 0 40px;
+}
+
+.container {
+    width: min(calc(100% - 28px), 1180px);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    color: var(--color-text-secondary);
+    font-size: 0.88rem;
+    font-weight: 650;
+    transition: color var(--transition);
+}
+
+.backLink:hover {
+    color: var(--color-primary);
+}
+
+.backLink:focus-visible {
+    outline: 3px solid rgba(124, 58, 237, 0.35);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+@media (min-width: 641px) {
+    .page {
+        padding-top: 32px;
+    }
+
+    .container {
+        width: min(calc(100% - 40px), 1180px);
+        gap: 28px;
+    }
+}

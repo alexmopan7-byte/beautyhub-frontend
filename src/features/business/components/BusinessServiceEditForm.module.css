@@ -1,0 +1,30 @@
+/* =========================================================
+   CONTENEDOR DEL FORMULARIO
+   ========================================================= */
+
+.formContainer {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+/* =========================================================
+   TÍTULO
+   ========================================================= */
+
+.title {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .formContainer {
+        padding: 14px;
+    }
+}

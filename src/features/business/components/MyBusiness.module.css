@@ -1,0 +1,255 @@
+/* =========================================================
+   1. TARJETA DEL NEGOCIO
+   ========================================================= */
+
+.card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+/* =========================================================
+   2. ENCABEZADO DE TARJETA
+   ========================================================= */
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--color-background-subtle);
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.active {
+    background: var(--color-background-subtle);
+    color: var(--color-success);
+}
+
+.suspended {
+    background: var(--color-background-subtle);
+    color: var(--color-warning);
+}
+
+.closed {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+/* =========================================================
+   3. INFORMACIÓN PRINCIPAL
+   ========================================================= */
+
+.card h2 {
+    margin: 0 0 8px;
+    color: var(--color-text);
+    font-size: 1.2rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.description {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   4. DETALLES DEL NEGOCIO
+   ========================================================= */
+
+.details {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.details p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.details svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-primary);
+}
+
+/* =========================================================
+   5. ACCIONES DE LA TARJETA
+   ========================================================= */
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+/* Acción principal */
+
+.servicesLink {
+    display: inline-flex;
+    width: 100%;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+/* Acciones secundarias */
+
+.secondaryActions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.editLink,
+.galleryLink {
+    display: inline-flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        color var(--transition);
+}
+
+/* Perfil público */
+
+.profileLink {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    gap: 7px;
+    padding: 8px 10px;
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+/* =========================================================
+   6. ACCESIBILIDAD E INTERACCIÓN
+   ========================================================= */
+
+.servicesLink:focus-visible,
+.editLink:focus-visible,
+.galleryLink:focus-visible,
+.profileLink:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .servicesLink:hover {
+        border-color: var(--color-primary-dark);
+        background: var(--color-primary-dark);
+    }
+
+    .editLink:hover,
+    .galleryLink:hover {
+        border-color: var(--color-primary);
+        background: var(--color-primary-light);
+        color: var(--color-primary-dark);
+    }
+
+    .profileLink:hover {
+        color: var(--color-primary-dark);
+        text-decoration: underline;
+    }
+}
+
+/* =========================================================
+   7. TABLET
+   ========================================================= */
+
+@media (min-width: 640px) {
+    .card {
+        padding: 22px;
+    }
+
+    .secondaryActions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   8. MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .servicesLink,
+    .editLink,
+    .galleryLink,
+    .profileLink {
+        transition: none;
+    }
+}

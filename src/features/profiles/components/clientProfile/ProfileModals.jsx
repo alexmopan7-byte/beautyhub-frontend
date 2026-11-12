@@ -1,3 +1,4 @@
+import { useAuth } from "../../../auth/hooks/useAuth";
 import { BaseModal } from "../../../../layout/components/BaseModal";
 
 import { PersonalDataForm } from "./forms/PersonalDataForm";
@@ -13,7 +14,9 @@ export default function ProfileModals({
     setActiveModal,
     profileData,
     setProfileData,
+    onLogout,
 }) {
+    const { updateProfile } = useAuth();
     const closeModal = () => setActiveModal(null);
 
     return (
@@ -28,15 +31,20 @@ export default function ProfileModals({
                 <PersonalDataForm
                     data={profileData.personalInfo}
                     onClose={closeModal}
-                    onSave={(newFields) =>
-                        setProfileData((p) => ({
-                            ...p,
+                    onSave={async (newFields) => {
+                        const updatedUser = await updateProfile(newFields);
+
+                        setProfileData((previousProfile) => ({
+                            ...previousProfile,
                             personalInfo: {
-                                ...p.personalInfo,
-                                ...newFields,
+                                ...previousProfile.personalInfo,
+                                firstName: updatedUser.firstName,
+                                lastName: updatedUser.lastName,
+                                email: updatedUser.email,
+                                phone: updatedUser.phone,
                             },
-                        }))
-                    }
+                        }));
+                    }}
                 />
             </BaseModal>
 
@@ -121,13 +129,7 @@ export default function ProfileModals({
                 onClose={closeModal}
                 title="Cerrar Sesión"
             >
-                <LogOutForm
-                    onConfirm={() => {
-                        setActiveModal(null);
-                        console.log("Sesión cerrada");
-                    }}
-                    onClose={closeModal}
-                />
+                <LogOutForm onConfirm={onLogout} onClose={closeModal} />
             </BaseModal>
         </>
     );

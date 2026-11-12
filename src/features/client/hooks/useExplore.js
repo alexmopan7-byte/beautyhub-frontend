@@ -1,95 +1,130 @@
-// src/features/client/hooks/useExplore.js
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-// Importamos tu mock de negocios real
-import { NEGOCIOS_MOCK } from "../../../mocks/negociosMock";
+import { getActiveBusinessesRequest } from "../../../api/businessApi";
+
+// Adapta los datos del backend al formato que utiliza BusinessCard.
+function normalizeBusiness(business) {
+    const categories = Array.isArray(business.categories)
+        ? business.categories
+              .map((category) =>
+                  typeof category === "string" ? category : category.name,
+              )
+              .filter(Boolean)
+        : [];
+
+    return {
+        id: business.id,
+        nombre: business.name,
+        foto: business.photoUrl,
+        categoria: categories,
+        destacado: business.featuredService,
+        zona: business.zone,
+        distancia: "",
+        precio: business.priceFrom,
+        badgeText: null,
+        calificacion: null,
+    };
+}
 
 export function useExplore() {
-    // 1. ESTADOS LOCALES DE CONTROL
     const [salons, setSalons] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
-    const [activeCategory, setActiveCategory] = useState("Todos"); // Guarda la pestaña seleccionada
+    const [activeCategory, setActiveCategory] = useState("Todos");
     const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState("");
 
     const location = useLocation();
 
-    // Simulación de descarga de datos de internet
     useEffect(() => {
-        const loadSalons = async () => {
+        let isMounted = true;
+
+        async function loadSalons() {
             setIsLoading(true);
-            await new Promise((resolve) => setTimeout(resolve, 500)); // Retraso corto de red
+            setError("");
 
-            // =========================================================
-            // ESCALERA DE PRIORIDADES DE ENRUTAMIENTO CONTEXTUAL 👑
-            // =========================================================
+            try {
+                const isFavorites =
+                    location.search.includes("filtrar=favoritos") ||
+                    location.state?.openModal === "favoritos";
 
-            // ESCENARIO A: Viene desde el Dropdown de "Mis Favoritos" 💜
-            if (
-                location.search.includes("filtrar=favoritos") ||
-                location.state?.openModal === "favoritos"
-            ) {
-                const favoriteIds = ["salon-1", "salon-2"];
-                const filtered = NEGOCIOS_MOCK.filter((salon) =>
-                    favoriteIds.includes(salon.id),
-                );
-                setSalons(filtered);
-                setActiveCategory("Todos");
-            }
-            // ESCENARIO B:Si el usuario llega a esta pantalla porque usó el buscador principal
-            else if (location.state?.initialSearch) {
-                setSearchQuery(location.state.initialSearch); // 🚀 Inyecta el texto automáticamente en la barra de exploración
-                setActiveCategory("Todos");
-            }
-            // ESCENARIO C: Viene derivado del carrusel de categorías del Home 🎠
-            else if (location.state?.selectCategory) {
-                setSalons(NEGOCIOS_MOCK); // Carga la base de datos completa de los estudios
-                setActiveCategory(location.state.selectCategory); // 🔑 Sincroniza la pestaña activa con el Home
-            }
-            // ESCENARIO D: Navegación normal directa a la pantalla de exploración 🔍
-            else {
-                setSalons(NEGOCIOS_MOCK);
-            }
+                const initialSearch = location.state?.initialSearch;
+                const selectedCategory = location.state?.selectCategory;
 
-            // UX PREMIUM: Limpiamos los estados de la ruta para que si el usuario recarga la página,
-            // no se quede atrapado eternamente en el filtro del carrusel o de favoritos.
-            if (location.state) {
-                window.history.replaceState({}, document.title);
-            }
+                // Actualiza los filtros recibidos desde la navegación.
+                if (isMounted) {
+                    setSearchQuery(initialSearch || "");
+                    setActiveCategory(selectedCategory || "Todos");
+                }
 
-            setIsLoading(false);
-        };
+                // Los favoritos aún no están conectados a una fuente real.
+                // No mostramos negocios ficticios en esta sección.
+                if (isFavorites) {
+                    if (isMounted) {
+                        setSalons([]);
+                    }
+                    return;
+                }
+
+                // Consulta el catálogo real del backend.
+                const response = await getActiveBusinessesRequest();
+
+                if (!response.success || !Array.isArray(response.data)) {
+                    throw new Error(
+                        "El catálogo recibió una respuesta inesperada del servidor.",
+                    );
+                }
+
+                const businesses = response.data.map(normalizeBusiness);
+
+                if (isMounted) {
+                    setSalons(businesses);
+                }
+            } catch (err) {
+                console.error("Error cargando el catálogo:", err);
+
+                if (isMounted) {
+                    setSalons([]);
+                    setError(
+                        err.message ||
+                            "No fue posible cargar los establecimientos. Inténtalo de nuevo.",
+                    );
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoading(false);
+                }
+            }
+        }
 
         loadSalons();
+
+        return () => {
+            isMounted = false;
+        };
     }, [location]);
 
-    // 2. LÓGICA DE FILTRADO EN TIEMPO REAL (El motor de las pestañas) 👑
+    // Filtra los negocios reales por nombre, servicio y categoría.
     const filteredSalons = salons.filter((salon) => {
-        // A. Normalizamos los textos de búsqueda a minúsculas para que el buscador funcione bien
-        const salonName = salon?.nombre
-            ? String(salon.nombre).toLowerCase()
-            : "";
-        const serviceName = salon?.destacado
-            ? String(salon.destacado).toLowerCase()
-            : "";
-        const query = searchQuery ? searchQuery.toLowerCase() : "";
+        const salonName = String(salon.nombre ?? "").toLowerCase();
+        const serviceName = String(salon.destacado ?? "").toLowerCase();
+        const query = searchQuery.trim().toLowerCase();
 
-        // Valida si lo que escribe el usuario coincide con el nombre o servicio estrella
         const matchesSearch =
             salonName.includes(query) || serviceName.includes(query);
 
-        // B. COMPORTAMIENTO DE LAS PESTAÑAS:
-        // Si la pestaña es "Todos", pasa por defecto
-        if (activeCategory === "Todos") return matchesSearch;
+        if (activeCategory === "Todos") {
+            return matchesSearch;
+        }
 
-        // Validamos si el arreglo de categorías del negocio incluye la pestaña seleccionada
-        const hasCategory = Array.isArray(salon?.categoria)
-            ? salon.categoria.includes(activeCategory)
-            : salon?.categoria === activeCategory;
+        const categories = Array.isArray(salon.categoria)
+            ? salon.categoria
+            : [salon.categoria];
 
-        return hasCategory && matchesSearch;
+        const matchesCategory = categories.includes(activeCategory);
+
+        return matchesCategory && matchesSearch;
     });
 
-    // Retornamos las herramientas para que ExplorePage las use
     return {
         filteredSalons,
         searchQuery,
@@ -97,5 +132,6 @@ export function useExplore() {
         activeCategory,
         setActiveCategory,
         isLoading,
+        error,
     };
 }

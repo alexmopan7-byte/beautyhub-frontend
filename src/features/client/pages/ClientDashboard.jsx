@@ -1,17 +1,19 @@
+import { useAuth } from "../../auth/hooks/useAuth";
 import { useClientDashboard } from "../hooks/useClientDashboard";
+
 // Componentes estructurales internos del Dashboard
 import HeroSearch from "../components/clientDashboard/HeroSearch";
 import CategoriesCarousel from "../components/clientDashboard/CategoriesCarousel";
 import FeaturedBusiness from "../components/clientDashboard/FeaturedBusiness";
 import NextAppointment from "../components/clientDashboard/NextAppointment";
 import { ProfileSkeleton } from "../../../layout/components/ProfileSkeleton";
-// Mocks Centralizados de Información
+
 import styles from "./ClientDashboard.module.css";
 
 export default function ClientDashboard() {
+    const { isAuthenticated } = useAuth();
     const { negocios, citaAdaptada, isLoading, error } = useClientDashboard();
 
-    // Controles de ciclo de vida visual
     if (isLoading) return <ProfileSkeleton />;
 
     if (error) {
@@ -23,15 +25,14 @@ export default function ClientDashboard() {
     }
 
     return (
-        <>
-            <main className={styles.mainContent}>
-                {/* Inyectamos los datos adaptados de forma limpia. Si es null, tu TS ejecuta el return null de forma segura */}
-                <NextAppointment cita={citaAdaptada} />
+        <main className={styles.mainContent}>
+            {/* La cita personal solo se muestra con sesión iniciada */}
+            {isAuthenticated && <NextAppointment cita={citaAdaptada} />}
 
-                <HeroSearch />
-                <CategoriesCarousel />
-                <FeaturedBusiness negocios={negocios} />
-            </main>
-        </>
+            {/* Contenido público del inicio */}
+            <HeroSearch />
+            <CategoriesCarousel />
+            <FeaturedBusiness negocios={negocios} />
+        </main>
     );
 }

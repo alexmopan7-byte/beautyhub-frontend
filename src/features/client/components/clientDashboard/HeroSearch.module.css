@@ -23,19 +23,6 @@
     max-width: 780px;
 }
 
-.heroEyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 18px;
-    padding: 7px 12px;
-    border-radius: 999px;
-    background: var(--color-primary-light);
-    color: var(--color-primary-dark);
-    font-size: 0.82rem;
-    font-weight: 700;
-}
-
 .heroTitle {
     max-width: 760px;
     line-height: 1.02;
@@ -56,10 +43,10 @@
 }
 
 .heroDescription {
-    max-width: 620px;
     color: var(--color-text-secondary);
     font-size: clamp(1rem, 2vw, 1.15rem);
     margin-bottom: 32px;
+    max-width: 620px;
 }
 
 /* =========================================================

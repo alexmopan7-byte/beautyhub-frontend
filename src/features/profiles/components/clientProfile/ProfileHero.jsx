@@ -9,11 +9,22 @@ export function ProfileHero({ personalInfo, reputation }) {
         >
             {/* Contenedor del Avatar con el anillo de degradado */}
             <div className={styles.avatarWrapper}>
-                <img
-                    src={personalInfo.avatarUrl}
-                    alt={`Foto de perfil de ${personalInfo.firstName}`}
-                    className={styles.avatarImg}
-                />
+                {personalInfo.avatarUrl ? (
+                    <img
+                        src={personalInfo.avatarUrl}
+                        alt={`Foto de perfil de ${personalInfo.firstName}`}
+                        className={styles.avatarImg}
+                    />
+                ) : (
+                    <div
+                        className={styles.avatarFallback}
+                        role="img"
+                        aria-label={`Avatar de ${personalInfo.firstName}`}
+                    >
+                        {personalInfo.firstName?.charAt(0)?.toUpperCase() ||
+                            "U"}
+                    </div>
+                )}
                 {/* Calificación promedio calculada por los negocios */}
                 <div
                     className={styles.ratingBadge}

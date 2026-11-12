@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-
 // Hooks
+import { useLogout } from "../hooks/useLogout";
 import { useClientProfile } from "../hooks/useClientProfile";
 import { useProfileMenu } from "../hooks/useProfileMenu";
 
@@ -37,6 +37,7 @@ export default function ClientProfile() {
         setActiveModal,
         profileData,
     });
+    const handleLogout = useLogout(() => setActiveModal(null));
 
     if (isLoading) {
         return <ProfileSkeleton />;
@@ -46,6 +47,13 @@ export default function ClientProfile() {
         return (
             <div className={styles.centerState} role="alert">
                 <p>{error}</p>
+            </div>
+        );
+    }
+    if (!profileData) {
+        return (
+            <div className={styles.centerState}>
+                <p>No hay información de usuario disponible.</p>
             </div>
         );
     }
@@ -95,6 +103,7 @@ export default function ClientProfile() {
                 setActiveModal={setActiveModal}
                 profileData={profileData}
                 setProfileData={setProfileData}
+                onLogout={handleLogout}
             />
         </div>
     );

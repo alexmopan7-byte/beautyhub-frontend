@@ -1,0 +1,23 @@
+/* =========================================================
+   CUADRÍCULA DEL FORMULARIO
+   ========================================================= */
+
+.formGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+/* =========================================================
+   BOTONES CON ICONOS
+   ========================================================= */
+
+.actionButton {
+    gap: 8px;
+}
+
+@media (min-width: 560px) {
+    .formGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

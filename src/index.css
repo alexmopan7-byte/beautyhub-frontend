@@ -1,5 +1,5 @@
 /* =========================================================
-           1. VARIABLES GLOBALES
+            1. VARIABLES GLOBALES
            ========================================================= */
 
 :root {
@@ -36,7 +36,7 @@
 }
 
 /* =========================================================
-           2. RESET
+            2. RESET
            ========================================================= */
 
 *,
@@ -88,7 +88,7 @@ a {
 }
 
 /* =========================================================
-            CONTENEDOR PRINCIPAL 
+            3. CONTENEDOR PRINCIPAL 
            ========================================================= */
 .container {
     /* 1. Estilo por defecto: MÓVIL (Pantallas de 0px a 640px) */
@@ -106,7 +106,7 @@ main {
 }
 
 /* =========================================================
-           14. ACCESIBILIDAD
+            4. ACCESIBILIDAD
            ========================================================= */
 
 button:focus-visible,
@@ -127,5 +127,248 @@ input:focus-visible {
         scroll-behavior: auto !important;
         transition: none !important;
         animation: none !important;
+    }
+}
+
+/* =========================================================
+            5. ESTILOS GLOBALES DE FORMULARIOS
+           ========================================================= */
+
+/* =========================================================
+    ESTRUCTURA GENERAL
+   ========================================================= */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Agrupación de campos relacionados, por ejemplo:
+   precio y duración. En móvil se muestran en columna. */
+
+.form-field-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+/* =========================================================
+    ETIQUETAS
+   ========================================================= */
+
+.form-label {
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.form-required {
+    color: var(--color-danger);
+}
+
+.form-optional {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* =========================================================
+    CONTROLES
+   ========================================================= */
+
+.form-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 11px 13px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.form-control::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.8;
+}
+
+.form-control:hover:not(:disabled) {
+    border-color: var(--color-primary);
+}
+
+.form-control:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.form-control:disabled {
+    background: var(--color-background);
+    color: var(--color-text-secondary);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* =========================================================
+    ÁREAS DE TEXTO
+   ========================================================= */
+
+.form-textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+/* =========================================================
+    TEXTOS DE AYUDA Y ESTADOS
+   ========================================================= */
+
+.form-hint {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form-error,
+.form-success {
+    margin: 0;
+    padding: 12px 14px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-error {
+    border-color: var(--color-danger);
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.form-success {
+    border-color: color-mix(in srgb, var(--color-success) 25%, transparent);
+    background: color-mix(in srgb, var(--color-success) 8%, white);
+    color: var(--color-success);
+}
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+/* Estilo base compartido */
+
+.button {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 18px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        box-shadow var(--transition),
+        opacity var(--transition);
+}
+
+/* Botón principal */
+
+.button-primary {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+    border-color: var(--color-primary-dark);
+    background: var(--color-primary-dark);
+}
+
+/* Botón secundario */
+
+.button-secondary {
+    border-color: var(--color-border);
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.button-secondary:hover:not(:disabled) {
+    border-color: var(--color-border);
+    background: var(--color-border);
+}
+
+/* Estados accesibles */
+
+.button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+    width: 100%;
+}
+
+/* =========================================================
+    RESPONSIVE
+   ========================================================= */
+
+@media (min-width: 560px) {
+    .form-field-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .button {
+        flex: 0 1 auto;
+        min-width: 140px;
+    }
+
+    .form-actions {
+        flex-direction: row;
+        justify-content: flex-end;
     }
 }

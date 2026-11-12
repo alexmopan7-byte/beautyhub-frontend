@@ -1,3 +1,4 @@
+import { useAuth } from "../../features/auth/hooks/useAuth";
 import { Link } from "react-router-dom";
 import { HeaderProfileDropdown } from "./HeaderProfileDropdown";
 import { NotificationButton } from "./NotificationButton";
@@ -5,6 +6,7 @@ import styles from "./HeaderGlobal.module.css";
 
 // Recibimos "onOpenLogout" del componente padre (ClientLayout)
 export default function HeaderGlobal({ onOpenLogout }) {
+    const { isAuthenticated } = useAuth();
     return (
         <header className={styles.header}>
             <div className={`container ${styles.headerContent}`}>
@@ -23,7 +25,9 @@ export default function HeaderGlobal({ onOpenLogout }) {
                     >
                         <path d="M12 2c0 5.523 4.477 10 10 10-5.523 0-10 4.477-10 10 0-5.523-4.477-10-10-10 5.523 0 10-4.477 10-10z" />
                     </svg>
-                    Beauty<span>Hub</span>
+                    <span className={styles.logoName}>
+                        Beauty<span>Hub</span>
+                    </span>
                 </Link>
 
                 {/* Ubicación del usuario */}
@@ -50,7 +54,8 @@ export default function HeaderGlobal({ onOpenLogout }) {
                 {/* 🔑 CONTENEDOR DERECHO SIN ESTILOS EN LÍNEA */}
                 {/* Consumimos la clase del módulo CSS de forma limpia y semántica */}
                 <div className={styles.rightActionsBlock}>
-                    <NotificationButton />
+                    {isAuthenticated && <NotificationButton />}
+
                     <HeaderProfileDropdown onTriggerLogout={onOpenLogout} />
                 </div>
             </div>

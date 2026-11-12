@@ -1,43 +1,38 @@
-// src/layout/ClientLayout.jsx
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
+import { useLogout } from "../features/profiles/hooks/useLogout";
+
 import BottomNav from "./components/BottomNav";
 import HeaderGlobal from "./components/HeaderGlobal";
-import { BaseModal } from "../layout/components/BaseModal"; // Ajusta esta ruta según tus carpetas
-import { LogOutForm } from "../features/profiles/components/clientProfile/forms/LogOutForm"; // Ajusta esta ruta
-import styles from "./ClientLayout.module.css";
+import { BaseModal } from "./components/BaseModal";
+import { LogOutForm } from "../features/profiles/components/clientProfile/forms/LogOutForm";
 
 export const ClientLayout = () => {
-    // 🔑 ESTADO GLOBAL DE SALIDA: Controla si se abre la confirmación de Logout desde cualquier parte
     const [isLogoutOpen, setIsLogoutOpen] = useState(false);
 
+    const handleLogout = useLogout(() => setIsLogoutOpen(false));
+
     return (
-        <div className={styles.layoutWrapper}>
-            {/* 1. HEADER GLOBAL COMPARTIDO: Le pasamos la función para abrir el modal */}
+        <div>
+            {/* Encabezado global */}
             <HeaderGlobal onOpenLogout={() => setIsLogoutOpen(true)} />
 
-            {/* 2. ÁREA DE CONTENIDO DINÁMICO (Scrollable) */}
-            <div className={styles.contentArea}>
+            {/* Contenido de la página */}
+            <div>
                 <Outlet />
             </div>
 
-            {/* 3. BARRA DE NAVEGACIÓN INFERIOR COMPARTIDA */}
+            {/* Navegación inferior */}
             <BottomNav />
 
-            {/* =========================================================
-               MODAL DE CIERRE DE SESIÓN UNIFICADO PARA TODA LA APP 👑
-               ========================================================= */}
+            {/* Modal global de cierre de sesión */}
             <BaseModal
                 isOpen={isLogoutOpen}
                 onClose={() => setIsLogoutOpen(false)}
                 title="Cerrar Sesión"
             >
                 <LogOutForm
-                    onConfirm={() => {
-                        setIsLogoutOpen(false);
-                        console.log("Sesión eliminada con éxito");
-                        // En producción aquí harías un: navigate("/login") o borrarías el localStorage
-                    }}
+                    onConfirm={handleLogout}
                     onClose={() => setIsLogoutOpen(false)}
                 />
             </BaseModal>

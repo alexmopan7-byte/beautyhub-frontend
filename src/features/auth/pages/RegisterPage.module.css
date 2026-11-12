@@ -1,0 +1,185 @@
+/* =========================================================
+   1. CONTENEDOR PRINCIPAL
+   ========================================================= */
+
+.registerContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px 16px;
+    background: var(--color-background-subtle);
+}
+
+/* =========================================================
+   2. ENCABEZADO SUPERIOR
+   ========================================================= */
+
+.topHeader {
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 24px;
+}
+
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.backButton:hover {
+    color: var(--color-text);
+}
+
+/* =========================================================
+   3. TARJETA DE REGISTRO
+   ========================================================= */
+
+.formCard {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+}
+
+/* =========================================================
+   4. IDENTIDAD DE MARCA
+   ========================================================= */
+
+.brandHeader {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.iconBadge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.brandHeader h1 {
+    margin: 0 0 6px;
+    color: var(--color-text);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.brandHeader p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+/* =========================================================
+   5. FORMULARIO Y DISTRIBUCIÓN
+   ========================================================= */
+
+.form {
+    gap: 16px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+/* =========================================================
+   6. ICONOS DENTRO DE LOS CAMPOS
+   ========================================================= */
+
+.inputWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.inputIcon {
+    position: absolute;
+    left: 12px;
+    color: var(--color-text-secondary);
+    pointer-events: none;
+}
+
+.inputWithIcon {
+    padding-left: 38px;
+}
+
+.inputWithoutIcon {
+    padding-left: 12px;
+}
+
+/* =========================================================
+   7. BOTÓN DE REGISTRO
+   ========================================================= */
+
+.submitButton {
+    width: 100%;
+    flex: 0 0 auto;
+    margin-top: 8px;
+}
+
+/* =========================================================
+   8. PIE DEL FORMULARIO
+   ========================================================= */
+
+.footerText {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+.linkBold {
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.linkBold:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   9. TABLET
+   Desde 601px
+   ========================================================= */
+
+@media (min-width: 601px) {
+    .formCard {
+        padding: 32px 24px;
+    }
+
+    .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   10. ESCRITORIO
+   Desde 1024px
+   ========================================================= */
+
+@media (min-width: 1024px) {
+    .registerContainer {
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+}

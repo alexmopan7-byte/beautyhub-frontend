@@ -25,11 +25,6 @@ export default function HeroSearch() {
         <section className={styles.hero}>
             {/* "container" se mantiene global para centrar el bloque en la pantalla */}
             <div className={`container ${styles.heroContent}`}>
-                {/* Eyebrow / Etiqueta superior */}
-                <div className={styles.heroEyebrow}>
-                    ✨ Descubre lo mejor en tu ciudad
-                </div>
-
                 {/* Título Principal */}
                 <h1 className={styles.heroTitle}>
                     Encuentra y reserva los mejores servicios de{" "}
