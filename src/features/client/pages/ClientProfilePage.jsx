@@ -7,12 +7,12 @@ import { useProfileMenu } from "../hooks/useProfileMenu";
 
 // Componentes
 import { ProfileSkeleton } from "../../../layout/components/ProfileSkeleton";
-import { ProfileHero } from "../components/clientProfile/ProfileHero";
-import { LoyaltyCard } from "../components/clientProfile/LoyaltyCard";
-import { MenuBlock } from "../components/clientProfile/MenuBlock";
-import ProfileModals from "../components/clientProfile/ProfileModals";
+import { ProfileHero } from "../components/ProfileHero";
+import { ProfileLoyaltyCard } from "../components/ProfileLoyaltyCard";
+import { ProfileMenuBlock } from "../components/ProfileMenuBlock";
+import ProfileModals from "../components/ProfileModals";
 
-import styles from "./ClientProfile.module.css";
+import styles from "./ClientProfilePage.module.css";
 
 export default function ClientProfile() {
     const { profileData, isLoading, error, setProfileData } =
@@ -69,26 +69,26 @@ export default function ClientProfile() {
                             reputation={profileData.reputation}
                         />
 
-                        <LoyaltyCard
+                        <ProfileLoyaltyCard
                             loyaltyProgram={profileData.loyaltyProgram}
                         />
                     </aside>
 
                     {/* MENÚS */}
                     <div className={styles.mainLayout}>
-                        <MenuBlock
+                        <ProfileMenuBlock
                             title="Mi Cuenta"
                             ariaLabel="Gestión de cuenta"
                             items={accountMenu}
                         />
 
-                        <MenuBlock
+                        <ProfileMenuBlock
                             title="Mi Experiencia"
                             ariaLabel="Preferencias y favoritos"
                             items={experienceMenu}
                         />
 
-                        <MenuBlock
+                        <ProfileMenuBlock
                             title="Soporte"
                             ariaLabel="Ajustes y soporte técnico"
                             items={supportMenu}

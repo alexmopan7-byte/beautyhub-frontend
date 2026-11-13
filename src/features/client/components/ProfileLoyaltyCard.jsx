@@ -1,6 +1,6 @@
-import styles from "./LoyaltyCard.module.css";
+import styles from "./ProfileLoyaltyCard.module.css";
 
-export function LoyaltyCard({ loyaltyProgram }) {
+export function ProfileLoyaltyCard({ loyaltyProgram }) {
     return (
         <section
             className={styles.pointsCard}

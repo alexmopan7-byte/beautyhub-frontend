@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { useLogout } from "../features/profiles/hooks/useLogout";
+import { useLogout } from "../features/client/hooks/useLogout";
 
 import BottomNav from "./components/BottomNav";
 import HeaderGlobal from "./components/HeaderGlobal";
 import { BaseModal } from "./components/BaseModal";
-import { LogOutForm } from "../features/profiles/components/clientProfile/forms/LogOutForm";
+import { LogOutForm } from "../features/client/components/forms/LogOutForm";
 
 export const ClientLayout = () => {
     const [isLogoutOpen, setIsLogoutOpen] = useState(false);

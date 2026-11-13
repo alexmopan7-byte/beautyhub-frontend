@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom"; // 🔑 Hook para saltar de página en una SPA
 
-import styles from "./HeroSearch.module.css";
+import styles from "./DashboardHeroSearch.module.css";
 
-export default function HeroSearch() {
+export default function DashboardHeroSearch() {
     const [query, setQuery] = useState(""); // 🔑 Estado local para capturar el texto
     const navigate = useNavigate();
 

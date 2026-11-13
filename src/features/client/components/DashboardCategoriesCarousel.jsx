@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
-import { MARKETPLACE_CATEGORIES } from "../../../../constants/categoriesConstant";
+import { MARKETPLACE_CATEGORIES } from "../../../constants/categoriesConstant";
 // 1. Mantienes tus estilos locales del carrusel
-import styles from "./CategoriesCarousel.module.css";
+import styles from "./DashboardCategoriesCarousel.module.css";
 // 2. Importas los estilos de la página (Ajusta la ruta si están en carpetas distintas)
-import dashboardStyles from "../../pages/ClientDashboard.module.css";
+import dashboardStyles from "../pages/ClientDashboardPage.module.css";
 
-export default function CategoriesCarousel() {
+export default function DashboardCategoriesCarousel() {
     return (
         <section
             className={dashboardStyles.section}

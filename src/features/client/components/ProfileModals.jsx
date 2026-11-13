@@ -1,5 +1,5 @@
-import { useAuth } from "../../../auth/hooks/useAuth";
-import { BaseModal } from "../../../../layout/components/BaseModal";
+import { useAuth } from "../../auth/hooks/useAuth";
+import { BaseModal } from "../../../layout/components/BaseModal";
 
 import { PersonalDataForm } from "./forms/PersonalDataForm";
 import { PaymentMethodsForm } from "./forms/PaymentMethodsForm";

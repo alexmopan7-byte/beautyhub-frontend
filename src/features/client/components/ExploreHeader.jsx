@@ -1,5 +1,5 @@
 // Importamos la lista de palabras desde tu archivo de constantes 🔑
-import { MARKETPLACE_CATEGORIES } from "../../../../constants/categoriesConstant";
+import { MARKETPLACE_CATEGORIES } from "../../../constants/categoriesConstant";
 import Styles from "./ExploreHeader.module.css";
 
 export function ExploreHeader({

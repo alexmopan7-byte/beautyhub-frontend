@@ -13,8 +13,6 @@ const initialFormData = {
     zone: "",
     address: "",
     phone: "",
-    priceFrom: "",
-    featuredService: "",
     categoryIds: [],
 };
 
@@ -225,19 +223,6 @@ export function usePublishBusiness() {
             return;
         }
 
-        const priceFrom =
-            formData.priceFrom.trim() === ""
-                ? null
-                : Number(formData.priceFrom);
-
-        if (
-            priceFrom !== null &&
-            (!Number.isFinite(priceFrom) || priceFrom < 0)
-        ) {
-            setError("Introduce un precio válido igual o mayor que cero.");
-            return;
-        }
-
         const businessData = {
             name: formData.name.trim(),
             description: formData.description.trim(),
@@ -245,8 +230,6 @@ export function usePublishBusiness() {
             zone: formData.zone.trim(),
             address: formData.address.trim(),
             phone: formData.phone.trim(),
-            priceFrom,
-            featuredService: formData.featuredService.trim(),
             categoryIds: formData.categoryIds,
         };
 

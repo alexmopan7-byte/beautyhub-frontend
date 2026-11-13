@@ -10,9 +10,9 @@ import {
     Images,
 } from "lucide-react";
 
-import styles from "./MyBusiness.module.css";
+import styles from "./DashboardMyBusiness.module.css";
 
-export default function MyBusiness({ business }) {
+export default function DashboardMyBusiness({ business }) {
     const statusLabels = {
         active: "Activo",
         suspended: "Suspendido",

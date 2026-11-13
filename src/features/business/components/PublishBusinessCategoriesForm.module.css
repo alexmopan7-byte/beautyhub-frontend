@@ -1,0 +1,51 @@
+/* =========================================================
+   1. LISTA DE CATEGORÍAS
+   ========================================================= */
+
+.categoryList {
+    display: grid;
+    gap: 12px;
+}
+
+/* =========================================================
+   2. OPCIÓN DE CATEGORÍA
+   ========================================================= */
+
+.category {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition:
+        border-color var(--transition),
+        background-color var(--transition);
+}
+
+.category:hover {
+    border-color: var(--color-primary);
+    background: var(--color-background);
+}
+
+.category input {
+    flex-shrink: 0;
+    margin-top: 4px;
+    accent-color: var(--color-primary);
+}
+
+.category input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.category span {
+    display: grid;
+    gap: 5px;
+}
+
+.category small {
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}

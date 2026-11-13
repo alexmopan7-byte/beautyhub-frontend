@@ -1,0 +1,50 @@
+/* =========================================================
+   1. SECCIÓN DE INFORMACIÓN DEL NEGOCIO
+   ========================================================= */
+
+.fieldset {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.fieldset legend {
+    padding: 0 8px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   2. DISTRIBUCIÓN DE CAMPOS
+   ========================================================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+/* =========================================================
+   3. TABLET Y ESCRITORIO
+   ========================================================= */
+
+@media (min-width: 601px) {
+    .fieldset {
+        padding: 22px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .fieldset {
+        padding: 24px;
+    }
+}

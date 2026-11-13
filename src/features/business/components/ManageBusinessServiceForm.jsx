@@ -3,9 +3,12 @@ import { useState } from "react";
 import { useServiceCatalog } from "../hooks/useServiceCatalog";
 import { useCreateBusinessService } from "../hooks/useCreateBusinessService";
 
-import styles from "./BusinessServiceForm.module.css";
+import styles from "./ManageBusinessServiceForm.module.css";
 
-export default function BusinessServiceForm({ businessId, onServiceCreated }) {
+export default function ManageBusinessServiceForm({
+    businessId,
+    onServiceCreated,
+}) {
     const {
         categories,
         isLoading: isCatalogLoading,

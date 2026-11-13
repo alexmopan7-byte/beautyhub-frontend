@@ -1,8 +1,8 @@
 /*---------- TYPESCRIPT INTEGRADO CON REACT ROUTER ----------*/
 import { Link } from "react-router-dom"; // 🔑 1. Importamos Link para navegación nativa sin recargas
 import { Calendar, Scissors } from "lucide-react";
-import styles from "./NextAppointment.module.css";
-import dashboardStyles from "../../pages/ClientDashboard.module.css";
+import styles from "./DashboardNextAppointment.module.css";
+import dashboardStyles from "../pages/ClientDashboardPage.module.css";
 
 // Definimos la estructura exacta que DEBE tener una cita en toda la app
 export interface Cita {
@@ -16,7 +16,9 @@ interface NextAppointmentProps {
     cita: Cita | null;
 }
 
-export const NextAppointment: React.FC<NextAppointmentProps> = ({ cita }) => {
+export const DashboardNextAppointment: React.FC<NextAppointmentProps> = ({
+    cita,
+}) => {
     if (!cita) return null;
 
     const { servicio, fecha, profesional, urlDestino = "/citas" } = cita;
@@ -78,4 +80,4 @@ export const NextAppointment: React.FC<NextAppointmentProps> = ({ cita }) => {
     );
 };
 
-export default NextAppointment;
+export default DashboardNextAppointment;

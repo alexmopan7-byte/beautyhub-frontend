@@ -1,6 +1,6 @@
 import { useExplore } from "../hooks/useExplore";
 import { ProfileSkeleton } from "../../../layout/components/ProfileSkeleton";
-import { ExploreHeader } from "../components/explore/ExploreHeader";
+import { ExploreHeader } from "../components/ExploreHeader";
 import BusinessCard from "../../../layout/components/BusinessCard";
 
 import styles from "./ExplorePage.module.css";

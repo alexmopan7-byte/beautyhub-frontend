@@ -156,17 +156,6 @@
     color: var(--color-primary-dark);
 }
 
-.featuredServiceBlock {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 4px 0;
-    padding: 8px 12px;
-    background-color: var(--color-background-subtle, #f8f7fc);
-    border: 1px dashed var(--color-border);
-    border-radius: var(--radius-sm, 6px);
-}
-
 .serviceIcon {
     flex-shrink: 0;
     color: var(--color-warning, #f59e0b);
@@ -198,18 +187,6 @@
     border-top: 1px solid var(--color-border);
 }
 
-.salonCardPrice {
-    margin: 0;
-    font-size: 0.82rem;
-    color: var(--color-text-secondary);
-}
-
-.salonCardPrice strong {
-    display: block;
-    font-size: 0.95rem;
-    color: var(--color-text);
-}
-
 /* ---------------------------------------------------------
    09. BOTÓN DE ACCIÓN
    --------------------------------------------------------- */
@@ -223,9 +200,9 @@
     font-family: inherit;
     font-size: 0.78rem;
     font-weight: 800;
-    color: var(--color-primary-dark);
+    color: #fff;
     text-decoration: none;
-    background: var(--color-primary-light);
+    background: var(--color-primary);
     border: 0;
     border-radius: 10px;
     cursor: pointer;
@@ -236,69 +213,11 @@
 
 .viewButton:hover {
     color: #ffffff;
-    background: var(--color-primary);
+    background: var(--color-primary-dark);
 }
 
 .viewButton:focus-visible {
-    outline: 3px solid var(--color-primary);
-    outline-offset: 2px;
-}
-
-/* ---------------------------------------------------------
-   10. AVISO PARA VISITANTES NO AUTENTICADOS
-   --------------------------------------------------------- */
-
-.loginNotice {
-    margin-top: 12px;
-    padding: 12px;
-    background: var(--color-background-subtle, #f8f7fc);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm, 8px);
-    animation: noticeAppear 180ms ease-out;
-}
-
-.loginNoticeContent {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.loginNoticeContent p {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin: 0;
-    font-size: 0.82rem;
-    line-height: 1.45;
-    color: var(--color-text-secondary);
-}
-
-.loginNoticeContent strong {
-    font-size: 0.86rem;
-    color: var(--color-primary-dark);
-}
-
-.closeNoticeButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    padding: 4px;
-    color: var(--color-text-secondary);
-    background: transparent;
-    border: 0;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.closeNoticeButton:hover {
-    color: var(--color-text);
-    background: var(--color-border);
-}
-
-.closeNoticeButton:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 3px solid var(--color-primary-dark);
     outline-offset: 2px;
 }
 

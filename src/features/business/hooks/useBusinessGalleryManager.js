@@ -12,6 +12,7 @@ const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 export function useBusinessGalleryManager(businessId) {
     const [images, setImages] = useState([]);
     const [selectedImages, setSelectedImages] = useState([]);
+    const [failedImages, setFailedImages] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isUploading, setIsUploading] = useState(false);
     const [deletingImageId, setDeletingImageId] = useState(null);
@@ -47,44 +48,8 @@ export function useBusinessGalleryManager(businessId) {
     }, [businessId]);
 
     useEffect(() => {
-        let isMounted = true;
-
-        async function loadInitialImages() {
-            if (!businessId) {
-                setError("No se indicó el negocio que deseas administrar.");
-                setIsLoading(false);
-                return;
-            }
-
-            setIsLoading(true);
-            setError("");
-
-            try {
-                const response = await getBusinessImagesRequest(businessId);
-
-                if (isMounted) {
-                    setImages(response.data ?? []);
-                }
-            } catch (err) {
-                if (isMounted) {
-                    setError(
-                        err.message ||
-                            "No fue posible cargar la galería del negocio.",
-                    );
-                }
-            } finally {
-                if (isMounted) {
-                    setIsLoading(false);
-                }
-            }
-        }
-
-        loadInitialImages();
-
-        return () => {
-            isMounted = false;
-        };
-    }, [businessId]);
+        loadImages();
+    }, [loadImages]);
 
     // Validar las fotografías seleccionadas.
     const handleImageChange = useCallback((event) => {
@@ -138,7 +103,7 @@ export function useBusinessGalleryManager(businessId) {
         setSuccess("");
 
         const imagesToUpload = [...selectedImages];
-        const failedImages = [];
+        const uploadFailures = [];
         let uploadedCount = 0;
 
         setUploadProgress({
@@ -154,7 +119,7 @@ export function useBusinessGalleryManager(businessId) {
                     await uploadBusinessImageRequest(businessId, file);
                     uploadedCount++;
                 } catch (err) {
-                    failedImages.push({
+                    uploadFailures.push({
                         file,
                         message:
                             err.message || "No fue posible subir esta imagen.",
@@ -168,21 +133,21 @@ export function useBusinessGalleryManager(businessId) {
             }
 
             // Conservar únicamente las fotografías que fallaron.
-            setSelectedImages(failedImages.map((item) => item.file));
-
+            setSelectedImages(uploadFailures.map((item) => item.file));
+            setFailedImages(uploadFailures);
             if (uploadedCount > 0) {
                 await loadImages();
             }
 
-            if (failedImages.length === 0) {
+            if (uploadFailures.length === 0) {
                 setSuccess(
                     `Se subieron correctamente ${uploadedCount} fotografías.`,
                 );
             } else {
                 setGalleryError(
                     `${uploadedCount} fotografías subidas correctamente. ` +
-                        `${failedImages.length} no se pudieron subir: ` +
-                        failedImages
+                        `${uploadFailures.length} no se pudieron subir: ` +
+                        uploadFailures
                             .map((item) => `${item.file.name}: ${item.message}`)
                             .join(" "),
                 );
@@ -245,5 +210,6 @@ export function useBusinessGalleryManager(businessId) {
         handleUploadImages,
         handleDeleteImage,
         loadImages,
+        failedImages,
     };
 }

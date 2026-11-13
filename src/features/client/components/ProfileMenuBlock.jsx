@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react";
-import styles from "./MenuBlock.module.css";
+import styles from "./ProfileMenuBlock.module.css";
 
-export function MenuBlock({ title, ariaLabel, items }) {
+export function ProfileMenuBlock({ title, ariaLabel, items }) {
     return (
         <nav className={styles.sectionBlock} aria-label={ariaLabel}>
             {/* Título del bloque de opciones (Ej: Mi Cuenta, Soporte, etc) */}

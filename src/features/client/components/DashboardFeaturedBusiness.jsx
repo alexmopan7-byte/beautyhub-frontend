@@ -1,11 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import BusinessCard from "../../../../layout/components/BusinessCard";
-import styles from "./FeaturedBusiness.module.css";
-import dashboardStyles from "../../pages/ClientDashboard.module.css";
+import BusinessCard from "../../../layout/components/BusinessCard";
+import styles from "./DashboardFeaturedBusiness.module.css";
+import dashboardStyles from "../pages/ClientDashboardPage.module.css";
 
-export default function FeaturedBusiness({ negocios = [] }) {
+export default function DashboardFeaturedBusiness({ negocios = [] }) {
     // Si no hay negocios, evitamos renderizar una sección vacía por accesibilidad y SEO
     if (!negocios || negocios.length === 0) {
         return null;

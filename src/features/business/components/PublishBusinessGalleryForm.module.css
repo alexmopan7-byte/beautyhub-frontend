@@ -1,91 +1,5 @@
 /* =========================================================
-   1. CONTENEDOR PRINCIPAL
-   ========================================================= */
-
-.formContainer {
-    width: 100%;
-    max-width: 780px;
-    margin: 0 auto;
-    gap: 24px;
-}
-
-/* =========================================================
-   2. ENCABEZADO
-   ========================================================= */
-
-.heading h1 {
-    margin: 0 0 10px;
-    font-size: 26px;
-}
-
-/* =========================================================
-   3. SECCIONES DEL FORMULARIO
-   ========================================================= */
-
-.fieldset {
-    display: grid;
-    gap: 20px;
-    min-width: 0;
-    margin: 0;
-    padding: 18px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-}
-
-.fieldset legend {
-    padding: 0 8px;
-    font-size: 17px;
-    font-weight: 700;
-}
-
-/* =========================================================
-   4. DISTRIBUCIÓN DE CAMPOS
-   ========================================================= */
-
-.grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-}
-
-/* =========================================================
-   5. CATEGORÍAS
-   ========================================================= */
-
-.categoryList {
-    display: grid;
-    gap: 12px;
-}
-
-.category {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 14px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-}
-
-.category input {
-    flex-shrink: 0;
-    margin-top: 4px;
-    accent-color: var(--color-primary);
-}
-
-.category span {
-    display: grid;
-    gap: 5px;
-}
-
-.category small {
-    color: var(--color-text-secondary);
-    line-height: 1.5;
-}
-
-/* =========================================================
-   6. GALERÍA DE IMÁGENES
+   1. SECCIÓN Y SELECTOR DE IMÁGENES
    ========================================================= */
 
 .gallerySection {
@@ -137,6 +51,17 @@
     outline-offset: 3px;
 }
 
+.galleryError {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   2. VISTA PREVIA DE FOTOGRAFÍAS
+   ========================================================= */
+
 .galleryPreview {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -183,9 +108,10 @@
     color: var(--color-text);
     font-size: 20px;
     box-shadow: var(--shadow-sm);
-
-    justify-content: center;
-    transition: background var(--transition);
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        outline var(--transition);
 }
 
 .removeImageButton:hover {
@@ -193,15 +119,13 @@
     outline: 2px solid var(--color-primary);
 }
 
-.galleryError {
-    margin: 0;
-    color: var(--color-danger);
-    font-size: 13px;
-    line-height: 1.5;
+.removeImageButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
 /* =========================================================
-   7. PROGRESO DE CARGA DE IMÁGENES
+   3. PROGRESO Y RESULTADOS DE SUBIDA
    ========================================================= */
 
 .uploadPanel {
@@ -293,7 +217,7 @@
 }
 
 /* =========================================================
-   8. BOTONES SECUNDARIOS
+   4. BOTÓN DE REINTENTO
    ========================================================= */
 
 .retryButton {
@@ -307,6 +231,7 @@
     font: inherit;
     font-weight: 700;
     cursor: pointer;
+    transition: background-color var(--transition);
 }
 
 .retryButton:hover:not(:disabled) {
@@ -319,59 +244,11 @@
 }
 
 /* =========================================================
-   9. BOTÓN PRINCIPAL
-   ========================================================= */
-
-.submitButton {
-    width: 100%;
-    flex: 0 0 auto;
-}
-
-/* =========================================================
-   10. TABLET
-   Desde 601px
+   5. TABLET Y ESCRITORIO
    ========================================================= */
 
 @media (min-width: 601px) {
-    /* SECCIONES */
-
-    .fieldset {
-        padding: 22px;
-    }
-
-    /* DISTRIBUCIÓN DE CAMPOS */
-
-    .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* BOTONES */
-
-    .submitButton {
-        width: auto;
-        align-self: flex-start;
-    }
-
     .retryButton {
         width: auto;
-    }
-}
-
-/* =========================================================
-   11. ESCRITORIO
-   Desde 1024px
-   ========================================================= */
-
-@media (min-width: 1024px) {
-    /* ENCABEZADO */
-
-    .heading h1 {
-        font-size: 34px;
-    }
-
-    /* SECCIONES */
-
-    .fieldset {
-        padding: 24px;
     }
 }

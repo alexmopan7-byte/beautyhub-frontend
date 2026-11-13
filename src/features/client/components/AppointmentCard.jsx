@@ -1,7 +1,7 @@
 import { Calendar, Clock, User2, MapPin } from "lucide-react";
 // Importamos su hoja de estilos exclusiva 🔑
 import styles from "./AppointmentCard.module.css";
-import shared from "../../../profiles/components/clientProfile/forms/FormStyles.module.css";
+import shared from "../../client/components/forms/FormStyles.module.css";
 
 export function AppointmentCard({ apt, activeTab, sharedStyles }) {
     const getBadgeClass = (status) => {

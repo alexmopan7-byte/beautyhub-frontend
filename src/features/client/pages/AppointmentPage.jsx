@@ -2,8 +2,8 @@ import { useAppointments } from "../hooks/useAppointments";
 import { ProfileSkeleton } from "../../../layout/components/ProfileSkeleton";
 
 // 🔑 Importamos el nuevo fragmento atómico de la tarjeta
-import { AppointmentTabs } from "../components/appointment/AppointmentTabs";
-import { AppointmentCard } from "../components/appointment/AppointmentCard";
+import { AppointmentTabs } from "../components/AppointmentTabs";
+import { AppointmentCard } from "../components/AppointmentCard";
 
 import styles from "./AppointmentPage.module.css";
 

@@ -3,7 +3,7 @@ import { Pencil, X, Power, ImagePlus } from "lucide-react";
 import BusinessServiceEditForm from "./BusinessServiceEditForm";
 import BusinessServiceOptionsManager from "./BusinessServiceOptionsManager";
 
-import styles from "./BusinessServiceCard.module.css";
+import styles from "./ManageBusinessServiceCard.module.css";
 
 const currencyFormatter = new Intl.NumberFormat("es-CO", {
     style: "currency",
@@ -11,7 +11,7 @@ const currencyFormatter = new Intl.NumberFormat("es-CO", {
     maximumFractionDigits: 0,
 });
 
-export default function BusinessServiceCard({
+export default function ManageBusinessServiceCard({
     service,
     businessId,
     isEditing,

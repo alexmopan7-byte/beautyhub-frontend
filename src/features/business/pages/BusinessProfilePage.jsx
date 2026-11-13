@@ -11,9 +11,9 @@ import {
 } from "lucide-react";
 
 import { useBusinessProfile } from "../hooks/useBusinessProfile";
-import styles from "./BusinessProfile.module.css";
+import styles from "./BusinessProfilePage.module.css";
 
-export default function BusinessProfile() {
+export default function BusinessProfilePage() {
     const { businessId } = useParams();
 
     const { business, images, services, isLoading, error, servicesError } =
@@ -453,19 +453,9 @@ export default function BusinessProfile() {
                         </p>
                     </section>
 
-                    {business.featuredService && (
-                        <section className={styles.featured}>
-                            <Sparkles size={21} />
-                            <div>
-                                <h2>Servicio destacado</h2>
-                                <p>{business.featuredService}</p>
-                            </div>
-                        </section>
-                    )}
-
                     {business.categories?.length > 0 && (
                         <section className={styles.section}>
-                            <h2>Especialidades</h2>
+                            <h2>Categorias</h2>
 
                             <div className={styles.categories}>
                                 {business.categories.map((category) => (

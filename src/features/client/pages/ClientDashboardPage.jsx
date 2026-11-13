@@ -2,13 +2,13 @@ import { useAuth } from "../../auth/hooks/useAuth";
 import { useClientDashboard } from "../hooks/useClientDashboard";
 
 // Componentes estructurales internos del Dashboard
-import HeroSearch from "../components/clientDashboard/HeroSearch";
-import CategoriesCarousel from "../components/clientDashboard/CategoriesCarousel";
-import FeaturedBusiness from "../components/clientDashboard/FeaturedBusiness";
-import NextAppointment from "../components/clientDashboard/NextAppointment";
+import DashboardHeroSearch from "../components/DashboardHeroSearch";
+import DashboardCategoriesCarousel from "../components/DashboardCategoriesCarousel";
+import DashboardFeaturedBusiness from "../components/DashboardFeaturedBusiness";
+import DashboardNextAppointment from "../components/DashboardNextAppointment";
 import { ProfileSkeleton } from "../../../layout/components/ProfileSkeleton";
 
-import styles from "./ClientDashboard.module.css";
+import styles from "./ClientDashboardPage.module.css";
 
 export default function ClientDashboard() {
     const { isAuthenticated } = useAuth();
@@ -27,12 +27,14 @@ export default function ClientDashboard() {
     return (
         <main className={styles.mainContent}>
             {/* La cita personal solo se muestra con sesión iniciada */}
-            {isAuthenticated && <NextAppointment cita={citaAdaptada} />}
+            {isAuthenticated && (
+                <DashboardNextAppointment cita={citaAdaptada} />
+            )}
 
             {/* Contenido público del inicio */}
-            <HeroSearch />
-            <CategoriesCarousel />
-            <FeaturedBusiness negocios={negocios} />
+            <DashboardHeroSearch />
+            <DashboardCategoriesCarousel />
+            <DashboardFeaturedBusiness negocios={negocios} />
         </main>
     );
 }

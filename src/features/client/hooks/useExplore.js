@@ -17,10 +17,8 @@ function normalizeBusiness(business) {
         nombre: business.name,
         foto: business.photoUrl,
         categoria: categories,
-        destacado: business.featuredService,
         zona: business.zone,
         distancia: "",
-        precio: business.priceFrom,
         badgeText: null,
         calificacion: null,
     };
@@ -106,7 +104,6 @@ export function useExplore() {
     // Filtra los negocios reales por nombre, servicio y categoría.
     const filteredSalons = salons.filter((salon) => {
         const salonName = String(salon.nombre ?? "").toLowerCase();
-        const serviceName = String(salon.destacado ?? "").toLowerCase();
         const query = searchQuery.trim().toLowerCase();
 
         const matchesSearch =

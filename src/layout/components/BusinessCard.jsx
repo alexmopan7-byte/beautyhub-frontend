@@ -73,20 +73,7 @@ export default function BusinessCard({
                     <span>{[zona, distancia].filter(Boolean).join(" · ")}</span>
                 </p>
 
-                {destacado && (
-                    <div className={styles.featuredServiceBlock}>
-                        <Sparkle size={12} className={styles.serviceIcon} />
-                        <p className={styles.serviceText}>
-                            Servicio estrella: <span>{destacado}</span>
-                        </p>
-                    </div>
-                )}
-
                 <div className={styles.salonCardFooter}>
-                    <p className={styles.salonCardPrice}>
-                        Desde <strong>{"$" + (precio ?? "—")}</strong>
-                    </p>
-
                     <Link
                         to={`/negocios/${id}`}
                         className={styles.viewButton}

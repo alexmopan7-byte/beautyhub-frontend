@@ -8,11 +8,11 @@ import {
 } from "lucide-react";
 
 import { useMyBusinesses } from "../hooks/useMyBusinesses";
-import MyBusiness from "../components/MyBusiness";
+import DashboardMyBusiness from "../components/DashboardMyBusiness";
 
-import styles from "./BusinessDashboard.module.css";
+import styles from "./BusinessDashboardPage.module.css";
 
-export default function BusinessDashboard() {
+export default function BusinessDashboardPage() {
     const { businesses, isLoading, error } = useMyBusinesses();
 
     const activeBusinesses = businesses.filter(
@@ -117,7 +117,7 @@ export default function BusinessDashboard() {
 
                                 <div className={styles.grid}>
                                     {businesses.map((business) => (
-                                        <MyBusiness
+                                        <DashboardMyBusiness
                                             key={business.id}
                                             business={business}
                                         />

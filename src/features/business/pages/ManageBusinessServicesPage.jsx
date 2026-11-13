@@ -2,11 +2,11 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 
 import { useBusinessServices } from "../hooks/useBusinessServices";
-import BusinessServiceForm from "../components/BusinessServiceForm";
-import BusinessServiceCard from "../components/BusinessServiceCard";
+import ManageBusinessServiceForm from "../components/ManageBusinessServiceForm";
+import ManageBusinessServiceCard from "../components/ManageBusinessServiceCard";
 
 import styles from "./ManageBusinessServicesPage.module.css";
-import shared from "./BusinessDashboard.module.css";
+import shared from "./BusinessDashboardPage.module.css";
 
 export default function ManageBusinessServicesPage() {
     const { businessId } = useParams();
@@ -81,7 +81,7 @@ export default function ManageBusinessServicesPage() {
                         </p>
                     </div>
 
-                    <BusinessServiceForm
+                    <ManageBusinessServiceForm
                         businessId={businessId}
                         onServiceCreated={addService}
                     />
@@ -124,7 +124,7 @@ export default function ManageBusinessServicesPage() {
                     {!isLoading && !error && services.length > 0 && (
                         <div className={styles.serviceList}>
                             {services.map((service) => (
-                                <BusinessServiceCard
+                                <ManageBusinessServiceCardBusinessServiceCard
                                     key={service.id}
                                     service={service}
                                     businessId={businessId}

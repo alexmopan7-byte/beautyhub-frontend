@@ -3,22 +3,22 @@ import { Routes, Route } from "react-router-dom";
 import { ClientLayout } from "./layout/ClientLayout";
 import { BusinessLayout } from "./layout/BusinessLayout";
 
-import ClientDashboard from "./features/client/pages/ClientDashboard";
+import ClientDashboardPage from "./features/client/pages/ClientDashboardPage";
 import ExplorePage from "./features/client/pages/ExplorePage";
 import AppointmentPage from "./features/client/pages/AppointmentPage";
-import ClientProfile from "./features/profiles/pages/ClientProfile";
-import BusinessProfile from "./features/profiles/pages/BusinessProfile";
+import ClientProfilePage from "./features/client/pages/ClientProfilePage";
 
-import BusinessDashboard from "./features/business/pages/BusinessDashboard";
+import BusinessProfilePage from "./features/business/pages/BusinessProfilePage";
+import BusinessDashboardPage from "./features/business/pages/BusinessDashboardPage";
 import PublishBusinessPage from "./features/business/pages/PublishBusinessPage";
 import EditBusinessPage from "./features/business/pages/EditBusinessPage";
 import ManageBusinessServicesPage from "./features/business/pages/ManageBusinessServicesPage";
-import ServiceCatalogTestPage from "./features/business/pages/ServiceCatalogTestPage";
 import ManageBusinessGalleryPage from "./features/business/pages/ManageBusinessGalleryPage";
 import ManageBusinessServiceImagesPage from "./features/business/pages/ManageBusinessServiceImagesPage";
 
 import RegisterPage from "./features/auth/pages/RegisterPage";
 import LoginPage from "./features/auth/pages/LoginPage";
+
 import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
@@ -26,16 +26,16 @@ export default function App() {
         <Routes>
             {/* Espacio del cliente */}
             <Route element={<ClientLayout />}>
-                <Route path="/" element={<ClientDashboard />} />
+                <Route path="/" element={<ClientDashboardPage />} />
                 <Route path="/explorar" element={<ExplorePage />} />
                 {/* Perfil público de cada negocio */}
                 <Route
                     path="/negocios/:businessId"
-                    element={<BusinessProfile />}
+                    element={<BusinessProfilePage />}
                 />
                 <Route element={<ProtectedRoute />}>
                     <Route path="/citas" element={<AppointmentPage />} />
-                    <Route path="/perfil" element={<ClientProfile />} />
+                    <Route path="/perfil" element={<ClientProfilePage />} />
                 </Route>
             </Route>
 
@@ -51,7 +51,7 @@ export default function App() {
                 <Route element={<BusinessLayout />}>
                     <Route
                         path="/profesional"
-                        element={<BusinessDashboard />}
+                        element={<BusinessDashboardPage />}
                     />
                     <Route
                         path="/profesional/negocios/nuevo"
@@ -73,10 +73,6 @@ export default function App() {
                     <Route
                         path="/profesional/negocios/:businessId/servicios/:offerId/imagenes"
                         element={<ManageBusinessServiceImagesPage />}
-                    />
-                    <Route
-                        path="/profesional/prueba-catalogo"
-                        element={<ServiceCatalogTestPage />}
                     />
                 </Route>
             </Route>
