@@ -1,0 +1,235 @@
+/* ========================================
+   CARRUSEL DE SERVICIOS
+======================================== */
+
+.carouselTrack {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding: 2px 2px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.carouselTrack::-webkit-scrollbar {
+    display: none;
+}
+
+.serviceSlide {
+    display: flex;
+    flex: 0 0 88%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.serviceSlide > * {
+    width: 100%;
+    height: 100%;
+}
+
+/* ========================================
+   FILTROS DE CATEGORÍAS
+======================================== */
+
+.categoryFilters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    margin-bottom: 20px;
+    padding: 2px 2px 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.categoryButton {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.categoryButton span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--color-background);
+    font-size: 0.75rem;
+}
+
+.categoryButton:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.categoryButtonActive {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: white;
+}
+
+.categoryButtonActive:hover {
+    color: white;
+}
+
+.categoryButtonActive span {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.categoryButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   CONTROLES DEL CARRUSEL
+======================================== */
+
+.carouselControls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.carouselArrow {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        opacity var(--transition);
+}
+
+.carouselArrow:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: white;
+}
+
+.carouselArrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.carouselArrow:focus-visible,
+.carouselIndicator:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.carouselIndicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.carouselIndicator {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: var(--color-border);
+    cursor: pointer;
+    transition:
+        width var(--transition),
+        background var(--transition);
+}
+
+.carouselIndicatorActive {
+    width: 22px;
+    background: var(--color-primary);
+}
+
+/* ========================================
+   TABLETAS
+======================================== */
+
+@media (min-width: 650px) {
+    .carouselTrack {
+        gap: 16px;
+    }
+
+    .serviceSlide {
+        flex-basis: calc(50% - 8px);
+    }
+
+    .categoryFilters {
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .categoryButton {
+        padding: 10px 16px;
+    }
+
+    .carouselControls {
+        justify-content: space-between;
+    }
+
+    .carouselArrow {
+        display: inline-flex;
+    }
+}
+
+/* ========================================
+   ESCRITORIO
+======================================== */
+
+@media (min-width: 1024px) {
+    .serviceSlide {
+        flex-basis: calc(33.333% - 10.667px);
+    }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .carouselTrack {
+        scroll-behavior: auto;
+    }
+
+    .categoryButton,
+    .carouselArrow,
+    .carouselIndicator {
+        transition: none;
+    }
+}

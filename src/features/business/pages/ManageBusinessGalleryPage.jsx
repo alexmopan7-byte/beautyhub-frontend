@@ -5,7 +5,7 @@ import { X, Images, ImagePlus, AlertCircle, CheckCircle2 } from "lucide-react";
 import { useBusinessGalleryManager } from "../hooks/useBusinessGalleryManager";
 
 import styles from "./ManageBusinessGalleryPage.module.css";
-import gallery from "../components/PublishBusinessGalleryForm.module.css";
+import gallery from "../components/publish/PublishBusinessGalleryForm.module.css";
 import shared from "./BusinessDashboardPage.module.css";
 
 export default function ManageBusinessGalleryPage() {

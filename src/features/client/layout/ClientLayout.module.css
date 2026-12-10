@@ -1,0 +1,14 @@
+.layout {
+    min-height: 100vh;
+}
+
+.mainContent {
+    min-width: 0;
+    padding-bottom: 110px;
+}
+
+@media (min-width: 768px) {
+    .mainContent {
+        padding-bottom: 0;
+    }
+}

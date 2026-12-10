@@ -1,5 +1,5 @@
 import { useAppointments } from "../hooks/useAppointments";
-import { ProfileSkeleton } from "../../../layout/components/ProfileSkeleton";
+import { ProfileSkeleton } from "../../../shared/ProfileSkeleton";
 
 // 🔑 Importamos el nuevo fragmento atómico de la tarjeta
 import { AppointmentTabs } from "../components/AppointmentTabs";

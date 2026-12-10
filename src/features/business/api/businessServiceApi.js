@@ -54,3 +54,25 @@ export function getPublicBusinessServicesRequest(businessId) {
         { method: "GET" },
     );
 }
+
+// Buscar ofertas de servicios en todos los establecimientos.
+// Es una consulta pública.
+
+export function searchPublicBusinessServicesRequest(
+    query = "",
+    categoryId = null,
+) {
+    const params = new URLSearchParams();
+
+    if (query.trim()) {
+        params.set("q", query.trim());
+    }
+
+    if (categoryId) {
+        params.set("categoryId", categoryId);
+    }
+
+    return apiRequest(`/services/search?${params.toString()}`, {
+        method: "GET",
+    });
+}

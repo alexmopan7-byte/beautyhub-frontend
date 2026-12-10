@@ -1,0 +1,224 @@
+/* =========================================================
+   1. CONTENEDOR DE PORTADA
+   ========================================================= */
+
+.coverManager {
+    width: 100%;
+    min-width: 0;
+}
+
+.coverImage {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+    place-items: center;
+    border-radius: var(--radius-md);
+    background: var(--color-background-subtle);
+}
+
+.coverImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================================================
+   2. PORTADA VACÍA
+   ========================================================= */
+
+.emptyCover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-secondary);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+/* =========================================================
+   3. CONTROLES FLOTANTES
+   ========================================================= */
+
+.controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.iconButton {
+    display: inline-flex;
+    min-width: 38px;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: var(--radius-md);
+    background: rgb(23 21 28 / 75%);
+    color: white;
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        padding var(--transition);
+}
+
+.iconButton span {
+    display: none;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.iconButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.deleteButton:hover {
+    background: var(--color-danger);
+}
+
+/* =========================================================
+   4. ACCIONES DE VISTA PREVIA
+   ========================================================= */
+
+.previewActions {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.saveButton,
+.cancelButton {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        opacity var(--transition);
+}
+
+.saveButton {
+    background: var(--color-success);
+}
+
+.cancelButton {
+    border-color: rgb(255 255 255 / 25%);
+    background: rgb(23 21 28 / 75%);
+}
+
+.saveButton:disabled,
+.cancelButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================================================
+   5. INPUT Y MENSAJES
+   ========================================================= */
+
+.fileInput {
+    display: none;
+}
+
+.error,
+.success {
+    margin: 9px 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    color: var(--color-danger);
+}
+
+.success {
+    color: var(--color-success);
+}
+
+.spinner {
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   6. ACCESIBILIDAD E INTERACCIÓN
+   ========================================================= */
+
+.iconButton:focus-visible,
+.saveButton:focus-visible,
+.cancelButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .iconButton:hover:not(:disabled) {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .iconButton:hover:not(:disabled) span {
+        display: inline;
+    }
+
+    .saveButton:hover:not(:disabled) {
+        background: var(--color-success);
+        opacity: 0.9;
+    }
+
+    .cancelButton:hover:not(:disabled) {
+        background: rgb(23 21 28 / 90%);
+    }
+}
+
+/* =========================================================
+   7. TABLET Y ESCRITORIO
+   ========================================================= */
+
+@media (min-width: 640px) {
+    .coverImage {
+        height: 150px;
+    }
+}
+
+/* =========================================================
+   8. MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .iconButton,
+    .saveButton,
+    .cancelButton {
+        transition: none;
+    }
+
+    .spinner {
+        animation: none;
+    }
+}

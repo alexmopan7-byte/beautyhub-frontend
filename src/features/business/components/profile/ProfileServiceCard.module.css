@@ -1,0 +1,304 @@
+/* ========================================
+   TARJETA DEL SERVICIO
+======================================== */
+
+.serviceCard {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.serviceHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.serviceHeader > div {
+    min-width: 0;
+}
+
+.serviceHeader > svg {
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+.serviceCategory {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--color-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.serviceHeader h3 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.05rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.serviceDescription {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   GALERÍA DEL SERVICIO
+======================================== */
+
+.serviceGallerySection {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.serviceGallerySection h4 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 0.95rem;
+}
+
+.serviceGallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.serviceGalleryButton {
+    position: relative;
+    display: block;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-background);
+    cursor: pointer;
+}
+
+.serviceGalleryButton img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.serviceGalleryButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.remainingOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: rgb(23 21 28 / 55%);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ========================================
+   PRECIO Y DURACIÓN
+======================================== */
+
+.serviceDetails {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+}
+
+.serviceDetails > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.serviceDetails > span svg {
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+.serviceDetails > strong {
+    color: var(--color-primary-dark);
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   ACCESO AL DETALLE
+======================================== */
+
+.detailLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.detailLink:hover {
+    border-color: var(--color-primary-dark);
+    background: var(--color-primary-dark);
+}
+
+.detailLink:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   VISOR DE IMÁGENES
+======================================== */
+
+.viewer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.viewerImage {
+    display: block;
+    width: 100%;
+    max-height: 50vh;
+    border-radius: var(--radius-sm);
+    object-fit: contain;
+    background: var(--color-background);
+}
+
+.viewerControls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.navigationButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition);
+}
+
+.navigationButton:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+}
+
+.navigationButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.imageCounter {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   TABLETAS Y ESCRITORIO
+======================================== */
+
+@media (min-width: 650px) {
+    .serviceCard {
+        padding: 20px;
+    }
+}
+
+/* ========================================
+   INTERACCIONES
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+    .serviceCard:hover {
+        border-color: var(--color-primary-light);
+        box-shadow: var(--shadow-sm);
+        transform: translateY(-2px);
+    }
+
+    .serviceGalleryButton img {
+        transition: transform var(--transition);
+    }
+
+    .serviceGalleryButton:hover img {
+        transform: scale(1.04);
+    }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .serviceCard,
+    .detailLink,
+    .navigationButton,
+    .serviceGalleryButton img {
+        transition: none;
+    }
+
+    .serviceCard:hover {
+        transform: none;
+    }
+
+    .serviceGalleryButton:hover img {
+        transform: none;
+    }
+}

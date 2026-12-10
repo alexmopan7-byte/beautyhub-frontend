@@ -1,11 +1,11 @@
 import { usePublishBusiness } from "../hooks/usePublishBusiness";
 
-import PublishBusinessForm from "../components/PublishBusinessForm";
-import PublishBusinessCategoriesForm from "../components/PublishBusinessCategoriesForm";
-import PublishBusinessGalleryForm from "../components/PublishBusinessGalleryForm";
+import PublishBusinessForm from "../components/publish/PublishBusinessForm";
+import PublishBusinessCategoriesForm from "../components/publish/PublishBusinessCategoriesForm";
+import PublishBusinessGalleryForm from "../components/publish/PublishBusinessGalleryForm";
 
 import styles from "./PublishBusinessPage.module.css";
-import shared from "../pages/BusinessDashboardPage.module.css";
+import shared from "./BusinessDashboardPage.module.css";
 
 export default function PublishBusinessPage() {
     const {

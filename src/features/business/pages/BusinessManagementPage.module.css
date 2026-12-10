@@ -1,0 +1,507 @@
+/* =========================================================
+   1. ESTRUCTURA GENERAL
+   ========================================================= */
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+    min-width: 0;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color var(--transition);
+}
+
+.backLink:hover {
+    color: var(--color-primary);
+}
+
+/* =========================================================
+   2. IDENTIDAD DEL ESTABLECIMIENTO
+   ========================================================= */
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cover {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 200px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.businessHeading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+}
+
+.businessHeading h1 {
+    margin: 0;
+    font-size: clamp(1.4rem, 5vw, 1.9rem);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.businessHeading p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.suspended {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.closed {
+    background: #ededed;
+    color: #525252;
+}
+
+/* =========================================================
+   3. SECCIÓN DE ADMINISTRACIÓN
+   ========================================================= */
+
+.managementSection,
+.infoSection {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sectionHeading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sectionHeading h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.sectionHeading p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   4. ADMINISTRADOR PRINCIPAL DE SERVICIOS
+   ========================================================= */
+
+.servicesCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    background: var(--color-primary-light);
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.servicesCard:hover {
+    border-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.servicesIcon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-primary);
+}
+
+.servicesContent {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.servicesContent h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.servicesContent p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+/* =========================================================
+   5. ACCESOS SECUNDARIOS
+   ========================================================= */
+
+.secondaryGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.actionCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.actionCard:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.actionCard > svg {
+    width: 22px;
+    height: 22px;
+    color: var(--color-primary);
+}
+
+.actionCard h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 750;
+}
+
+.actionCard p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   6. PERFIL PÚBLICO
+   ========================================================= */
+
+.publicProfileLink {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 2px;
+    color: var(--color-text-secondary);
+    transition: color var(--transition);
+}
+
+.publicProfileLink:hover {
+    color: var(--color-primary);
+}
+
+.publicProfileLink > svg {
+    flex-shrink: 0;
+}
+
+.publicProfileLink span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.publicProfileLink strong {
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.publicProfileLink small {
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   7. INFORMACIÓN GENERAL
+   ========================================================= */
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.infoItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.infoItem > svg {
+    flex-shrink: 0;
+    width: 20px;
+    color: var(--color-primary);
+}
+
+.infoItem div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.infoItem span {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+.infoItem strong {
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+}
+
+.businessDescription {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+/* =========================================================
+   8. ESTADOS Y NEGOCIO NO ENCONTRADO
+   ========================================================= */
+
+.message,
+.error {
+    padding: 16px;
+    border-radius: var(--radius-md);
+}
+
+.message {
+    color: var(--color-text-secondary);
+    background: var(--color-surface);
+}
+
+.error {
+    color: var(--color-danger);
+    background: var(--color-surface);
+}
+
+.notFound {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.notFound h1,
+.notFound p {
+    margin: 0;
+}
+
+.notFound p {
+    color: var(--color-text-secondary);
+}
+
+.notFound a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* =========================================================
+   9. ACCESIBILIDAD
+   ========================================================= */
+
+.backLink:focus-visible,
+.servicesCard:focus-visible,
+.actionCard:focus-visible,
+.publicProfileLink:focus-visible,
+.notFound a:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   10. TABLET
+   ========================================================= */
+
+@media (min-width: 640px) {
+    .header {
+        flex-direction: row;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .cover {
+        width: 190px;
+        height: 130px;
+        flex-shrink: 0;
+        aspect-ratio: auto;
+    }
+
+    .businessHeading {
+        justify-content: center;
+    }
+
+    .servicesCard {
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .servicesIcon {
+        width: 52px;
+        height: 52px;
+    }
+    .secondaryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .infoGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   11. ESCRITORIO
+   ========================================================= */
+
+@media (min-width: 1024px) {
+    .page {
+        gap: 32px;
+    }
+
+    .cover {
+        width: 220px;
+        height: 145px;
+    }
+
+    .managementSection {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+        align-items: start;
+        column-gap: 24px;
+        row-gap: 18px;
+    }
+
+    .sectionHeading {
+        grid-column: 1 / -1;
+    }
+
+    .servicesCard {
+        height: 100%;
+        padding: 26px;
+    }
+
+    .servicesIcon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .servicesContent h3 {
+        font-size: 1.2rem;
+    }
+    .secondaryGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .actionCard {
+        padding: 20px;
+    }
+
+    .publicProfileLink {
+        grid-column: 2;
+    }
+
+    .infoSection {
+        margin-top: 4px;
+    }
+}
+
+/* =========================================================
+   12. MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .backLink,
+    .servicesCard,
+    .actionCard,
+    .publicProfileLink {
+        transition: none;
+    }
+
+    .servicesCard:hover,
+    .actionCard:hover {
+        transform: none;
+    }
+}

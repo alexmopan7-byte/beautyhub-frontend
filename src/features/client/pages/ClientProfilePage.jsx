@@ -6,11 +6,11 @@ import { useClientProfile } from "../hooks/useClientProfile";
 import { useProfileMenu } from "../hooks/useProfileMenu";
 
 // Componentes
-import { ProfileSkeleton } from "../../../layout/components/ProfileSkeleton";
-import { ProfileHero } from "../components/ProfileHero";
-import { ProfileLoyaltyCard } from "../components/ProfileLoyaltyCard";
-import { ProfileMenuBlock } from "../components/ProfileMenuBlock";
-import ProfileModals from "../components/ProfileModals";
+import { ProfileSkeleton } from "../../../shared/ProfileSkeleton";
+import { ProfileHero } from "../components/profile/ProfileHero";
+import { ProfileLoyaltyCard } from "../components/profile/ProfileLoyaltyCard";
+import { ProfileMenuBlock } from "../components/profile/ProfileMenuBlock";
+import ProfileModals from "../components/profile/ProfileModals";
 
 import styles from "./ClientProfilePage.module.css";
 

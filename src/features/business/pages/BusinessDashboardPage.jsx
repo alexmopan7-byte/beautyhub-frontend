@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import {
     Plus,
     Store,
@@ -7,13 +7,12 @@ import {
     AlertCircle,
 } from "lucide-react";
 
-import { useMyBusinesses } from "../hooks/useMyBusinesses";
-import DashboardMyBusiness from "../components/DashboardMyBusiness";
+import DashboardMyBusinessCard from "../components/DashboardMyBusinessCard";
 
 import styles from "./BusinessDashboardPage.module.css";
 
 export default function BusinessDashboardPage() {
-    const { businesses, isLoading, error } = useMyBusinesses();
+    const { businesses, isLoading, error } = useOutletContext();
 
     const activeBusinesses = businesses.filter(
         (business) => business.status === "active",
@@ -117,7 +116,7 @@ export default function BusinessDashboardPage() {
 
                                 <div className={styles.grid}>
                                     {businesses.map((business) => (
-                                        <DashboardMyBusiness
+                                        <DashboardMyBusinessCard
                                             key={business.id}
                                             business={business}
                                         />

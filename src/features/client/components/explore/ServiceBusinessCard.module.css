@@ -1,0 +1,175 @@
+.card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.imageContainer {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+}
+
+.image,
+.imageFallback {
+    width: 100%;
+    height: 100%;
+}
+
+.image {
+    display: block;
+    object-fit: cover;
+}
+
+.imageFallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+}
+
+.businessInfo {
+    min-width: 0;
+}
+
+.businessName {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 5px 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+    line-height: 1.3;
+}
+
+.location svg {
+    flex-shrink: 0;
+}
+
+.servicesContainer {
+    padding: 10px;
+}
+
+.servicesGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+}
+
+.serviceCard {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    min-height: 58px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+        border-color var(--transition),
+        background-color var(--transition);
+}
+
+.serviceCard:hover {
+    border-color: var(--color-primary);
+    background: var(--color-background);
+}
+
+.serviceCard:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.serviceName {
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 2px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.priceLabel {
+    color: var(--color-text-secondary);
+    font-size: 0.68rem;
+    font-weight: 400;
+}
+
+.expandButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-height: 36px;
+    margin-top: 8px;
+    padding: 6px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.expandButton:hover {
+    background: var(--color-background);
+}
+
+.expandButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (min-width: 651px) {
+    .header {
+        padding: 14px;
+    }
+
+    .imageContainer {
+        width: 60px;
+        height: 60px;
+    }
+
+    .servicesContainer {
+        padding: 12px;
+    }
+}

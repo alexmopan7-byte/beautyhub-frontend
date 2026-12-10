@@ -1,153 +1,442 @@
+/* =========================================================
+   1. ESTRUCTURA GENERAL
+   ========================================================= */
+
 .page {
+    display: flex;
     width: 100%;
     max-width: 1200px;
+    min-width: 0;
+    flex-direction: column;
+    gap: 32px;
     margin: 0 auto;
-    padding: 32px 24px 48px;
-    color: var(--color-text, #252525);
+    padding: 24px 16px 40px;
 }
 
 .pageHeader {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 32px;
-}
-
-.pageTitle {
-    margin: 0;
-    font-size: clamp(1.8rem, 4vw, 2.4rem);
-    line-height: 1.2;
-    letter-spacing: -0.04em;
-}
-
-.pageDescription {
-    max-width: 620px;
-    margin: 12px 0 0;
-    color: var(--color-text-secondary, #707070);
-    font-size: 0.95rem;
-    line-height: 1.7;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .summary {
-    min-width: 150px;
-    padding: 18px 20px;
-    border: 1px solid var(--color-border, #e8e5ec);
-    border-radius: 16px;
-    background: var(--color-surface, #fff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
 }
 
-.summaryLabel,
-.detailLabel {
-    display: block;
-    color: var(--color-text-muted, #707070);
-    font-size: 0.8rem;
+.summaryLabel {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .summaryValue {
-    display: block;
-    margin-top: 6px;
-    font-size: 1.8rem;
+    color: var(--color-primary);
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
 }
 
-.content {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: start;
-    gap: 24px;
-}
+/* =========================================================
+   2. SECCIÓN MIS SERVICIOS
+   ========================================================= */
 
-.formSection,
 .listSection {
+    display: flex;
     min-width: 0;
-    padding: 24px;
-    border: 1px solid var(--color-border, #e8e5ec);
-    border-radius: 20px;
-    background: var(--color-surface, #fff);
-    box-shadow: 0 6px 24px rgb(30 20 50 / 4%);
+    flex-direction: column;
+    gap: 20px;
 }
 
 .sectionHeader {
-    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
 }
 
-.sectionHeader h2 {
+.sectionHeading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sectionHeading h2 {
     margin: 0;
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
+    color: var(--color-text);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
 }
 
-.sectionHeader p {
-    margin: 8px 0 0;
-    color: var(--color-text-muted, #707070);
-    font-size: 0.9rem;
+.sectionHeading p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
     line-height: 1.6;
 }
 
-.serviceList {
-    display: grid;
-    gap: 14px;
+/* =========================================================
+   3. BOTÓN PUBLICAR SERVICIO
+   ========================================================= */
+
+.publishButton,
+.emptyStateButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 18px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.publishButton:hover,
+.emptyStateButton:hover {
+    border-color: var(--color-primary-dark);
+    background: var(--color-primary-dark);
+}
+
+.publishButton:focus-visible,
+.emptyStateButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   4. FILTROS DE CATEGORÍAS
+   ========================================================= */
+
+.categoryFilters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 2px 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.categoryButton {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.categoryButton span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--color-background);
+    font-size: 12px;
+}
+
+.categoryButton:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.categoryButtonActive {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: white;
+}
+
+.categoryButtonActive:hover {
+    color: white;
+}
+
+.categoryButtonActive span {
+    background: rgb(255 255 255 / 20%);
+    color: white;
+}
+
+.categoryButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   5. CARRUSEL
+   ========================================================= */
+
+.carouselTrack {
+    display: flex;
+    min-width: 0;
+    gap: 12px;
+    padding: 2px 2px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.carouselTrack::-webkit-scrollbar {
+    display: none;
+}
+
+.serviceSlide {
+    display: flex;
+    flex: 0 0 88%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.serviceSlide > * {
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================================
+   6. CONTROLES DEL CARRUSEL
+   ========================================================= */
+
+.carouselControls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: -4px;
+}
+
+.carouselArrow {
+    display: none;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        opacity var(--transition);
+}
+
+.carouselArrow:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: white;
+}
+
+.carouselArrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.carouselArrow:focus-visible,
+.carouselIndicator:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.carouselIndicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.carouselIndicator {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: var(--color-border);
+    cursor: pointer;
+    transition:
+        width var(--transition),
+        background var(--transition);
+}
+
+.carouselIndicatorActive {
+    width: 22px;
+    background: var(--color-primary);
+}
+
+/* =========================================================
+   7. ESTADOS DE CARGA, ERROR Y LISTA VACÍA
+   ========================================================= */
+
+.message {
+    margin: 0;
+    padding: 18px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    text-align: center;
+}
+
+.errorMessage {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-md);
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 .emptyState {
-    padding: 32px 18px;
-    border: 1px dashed var(--color-border, #d9d3e2);
-    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 36px 20px;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     text-align: center;
 }
 
 .emptyState h3 {
     margin: 0;
-    font-size: 1rem;
+    color: var(--color-text);
+    font-size: 17px;
 }
 
-.emptyState p,
-.message {
-    margin: 10px 0 0;
-    color: var(--color-text-muted, #707070);
-    font-size: 0.9rem;
+.emptyState p {
+    max-width: 420px;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
     line-height: 1.6;
 }
 
-.errorMessage {
-    padding: 12px 14px;
-    border-radius: 10px;
-    color: #a12626;
-    background: #fff0f0;
-    font-size: 0.9rem;
-    line-height: 1.5;
+.emptyStateButton {
+    margin-top: 6px;
 }
 
-@media (max-width: 900px) {
-    .content {
-        grid-template-columns: minmax(0, 1fr);
-    }
+/* =========================================================
+   8. TABLETAS
+   ========================================================= */
 
-    .formSection,
-    .listSection {
-        padding: 22px;
-    }
-}
-
-@media (max-width: 600px) {
+@media (min-width: 650px) {
     .page {
-        padding: 24px 16px 36px;
+        gap: 36px;
+        padding: 32px 24px 48px;
     }
 
     .pageHeader {
-        flex-direction: column;
-        gap: 18px;
-        margin-bottom: 24px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
     }
 
     .summary {
-        width: 100%;
-        box-sizing: border-box;
+        width: auto;
+        min-width: 210px;
     }
 
-    .formSection,
-    .listSection {
-        padding: 18px 14px;
-        border-radius: 16px;
+    .sectionHeader {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .publishButton {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 190px;
+    }
+
+    .carouselTrack {
+        gap: 16px;
+    }
+
+    .serviceSlide {
+        flex-basis: calc(50% - 8px);
+    }
+
+    .categoryFilters {
+        gap: 10px;
+    }
+
+    .categoryButton {
+        padding: 10px 16px;
+    }
+
+    .carouselControls {
+        justify-content: space-between;
+    }
+
+    .carouselArrow {
+        display: inline-flex;
+    }
+
+    .emptyStateButton {
+        width: auto;
+    }
+}
+
+/* =========================================================
+   9. ESCRITORIO
+   ========================================================= */
+
+@media (min-width: 1024px) {
+    .serviceSlide {
+        flex-basis: calc(33.333% - 10.667px);
+    }
+}
+
+/* =========================================================
+   10. ACCESIBILIDAD
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .carouselTrack {
+        scroll-behavior: auto;
+    }
+
+    .publishButton,
+    .emptyStateButton,
+    .categoryButton,
+    .carouselArrow,
+    .carouselIndicator {
+        transition: none;
     }
 }

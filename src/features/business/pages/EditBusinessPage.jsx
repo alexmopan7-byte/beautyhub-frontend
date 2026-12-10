@@ -2,8 +2,8 @@ import { useParams } from "react-router-dom";
 
 import { useEditBusiness } from "../hooks/useEditBusiness";
 
-import PublishBusinessForm from "../components/PublishBusinessForm";
-import PublishBusinessCategoriesForm from "../components/PublishBusinessCategoriesForm";
+import PublishBusinessForm from "../components/publish/PublishBusinessForm";
+import PublishBusinessCategoriesForm from "../components/publish/PublishBusinessCategoriesForm";
 
 import dashboard from "./BusinessDashboardPage.module.css";
 

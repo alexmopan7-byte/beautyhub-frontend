@@ -2,11 +2,11 @@ import { useAuth } from "../../auth/hooks/useAuth";
 import { useClientDashboard } from "../hooks/useClientDashboard";
 
 // Componentes estructurales internos del Dashboard
-import DashboardHeroSearch from "../components/DashboardHeroSearch";
-import DashboardCategoriesCarousel from "../components/DashboardCategoriesCarousel";
-import DashboardFeaturedBusiness from "../components/DashboardFeaturedBusiness";
-import DashboardNextAppointment from "../components/DashboardNextAppointment";
-import { ProfileSkeleton } from "../../../layout/components/ProfileSkeleton";
+import DashboardHeroSearch from "../components/dashboard/DashboardHeroSearch";
+import DashboardCategoriesCarousel from "../components/dashboard/DashboardCategoriesCarousel";
+import DashboardFeaturedBusiness from "../components/dashboard/DashboardFeaturedBusiness";
+import DashboardNextAppointment from "../components/dashboard/DashboardNextAppointment";
+import { ProfileSkeleton } from "../../../shared/ProfileSkeleton";
 
 import styles from "./ClientDashboardPage.module.css";
 

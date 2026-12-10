@@ -1,0 +1,165 @@
+/* =========================================
+   GALERÍA
+========================================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.imageButton {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--color-background-subtle);
+    cursor: pointer;
+}
+
+.galleryImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition);
+}
+
+/* Indicador de fotografías adicionales */
+
+.remainingOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: rgba(23, 21, 28, 0.58);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.imageButton:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   VISOR DE FOTOGRAFÍAS
+========================================= */
+
+.viewer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.viewerImage {
+    display: block;
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    background: var(--color-background-subtle);
+}
+
+/* Controles de navegación */
+
+.viewerControls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+}
+
+.navigationButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        color var(--transition);
+}
+
+.navigationButton:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.navigationButton:active {
+    transform: scale(0.94);
+}
+
+.navigationButton:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Posición actual dentro de la galería */
+
+.imageCounter {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   INTERACCIONES Y RESPONSIVE
+========================================= */
+
+/* Efectos hover únicamente en dispositivos compatibles */
+
+@media (hover: hover) {
+    .imageButton:hover .galleryImage {
+        transform: scale(1.04);
+    }
+}
+
+/* Tablet y escritorio */
+
+@media (min-width: 640px) {
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    .galleryImage,
+    .navigationButton {
+        transition: none;
+    }
+
+    .imageButton:hover .galleryImage {
+        transform: none;
+    }
+
+    .navigationButton:active {
+        transform: none;
+    }
+}

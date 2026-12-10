@@ -11,12 +11,35 @@
     gap: 16px;
 }
 
-@media (min-width: 768px) {
-    .resultsGrid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-        gap: 24px;
-    }
+.serviceHint {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.serviceHintTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+    font-size: 0.85rem;
+    line-height: 1.35;
+}
+
+.serviceHintTitle svg {
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+.serviceHintText {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.5;
 }
 
 /* 🔑 NUEVA CLASE: Mensaje de "Sin Resultados" (Mobile First) */
@@ -28,8 +51,25 @@
     width: 100%;
 }
 
-/* 🖥️ ESCALADO RESPONSIVE: Rompe el Grid en pantallas grandes (desde 768px) */
 @media (min-width: 768px) {
+    .serviceHint {
+        padding: 14px 16px;
+    }
+
+    .serviceHintTitle {
+        font-size: 0.9rem;
+    }
+
+    .serviceHintText {
+        font-size: 0.82rem;
+    }
+
+    .resultsGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 24px;
+    }
+
     .emptyStateText {
         /* Fuerza al texto a expandirse a lo largo de TODO el ancho del Grid, 
            logrando que quede perfectamente centrado en la pantalla */

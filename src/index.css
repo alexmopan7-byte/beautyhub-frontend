@@ -325,7 +325,7 @@ input:focus-visible {
 .button-secondary {
     border-color: var(--color-border);
     background: var(--color-background);
-    color: var(--color-text);
+    color: var(--color-text-secondary);
 }
 
 .button-secondary:hover:not(:disabled) {

@@ -71,3 +71,21 @@ export function deleteBusinessImageRequest(businessId, imageId) {
         },
     );
 }
+
+// Subir o reemplazar la portada de un negocio.
+export function uploadBusinessCoverRequest(businessId, imageFile) {
+    const formData = new FormData();
+    formData.append("image", imageFile);
+
+    return apiRequest(`/businesses/${encodeURIComponent(businessId)}/cover`, {
+        method: "POST",
+        body: formData,
+    });
+}
+
+// Eliminar la portada de un negocio.
+export function deleteBusinessCoverRequest(businessId) {
+    return apiRequest(`/businesses/${encodeURIComponent(businessId)}/cover`, {
+        method: "DELETE",
+    });
+}

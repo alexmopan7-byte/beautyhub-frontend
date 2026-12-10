@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
-import { ClientLayout } from "./layout/ClientLayout";
-import { BusinessLayout } from "./layout/BusinessLayout";
+import { ClientLayout } from "./features/client/layout/ClientLayout";
+import { BusinessLayout } from "./features/business/layout/BusinessLayout";
 
 import ClientDashboardPage from "./features/client/pages/ClientDashboardPage";
 import ExplorePage from "./features/client/pages/ExplorePage";
@@ -15,6 +15,9 @@ import EditBusinessPage from "./features/business/pages/EditBusinessPage";
 import ManageBusinessServicesPage from "./features/business/pages/ManageBusinessServicesPage";
 import ManageBusinessGalleryPage from "./features/business/pages/ManageBusinessGalleryPage";
 import ManageBusinessServiceImagesPage from "./features/business/pages/ManageBusinessServiceImagesPage";
+import BusinessServiceDetailPage from "./features/business/pages/BusinessServiceDetailPage";
+import BusinessManagementPage from "./features/business/pages/BusinessManagementPage";
+import ManageBusinessServiceOptionsPage from "./features/business/pages/ManageBusinessServiceOptionsPage";
 
 import RegisterPage from "./features/auth/pages/RegisterPage";
 import LoginPage from "./features/auth/pages/LoginPage";
@@ -32,6 +35,12 @@ export default function App() {
                 <Route
                     path="/negocios/:businessId"
                     element={<BusinessProfilePage />}
+                />
+
+                {/* Detalle público de cada servicio */}
+                <Route
+                    path="/negocios/:businessId/servicios/:offerId"
+                    element={<BusinessServiceDetailPage />}
                 />
                 <Route element={<ProtectedRoute />}>
                     <Route path="/citas" element={<AppointmentPage />} />
@@ -57,7 +66,10 @@ export default function App() {
                         path="/profesional/negocios/nuevo"
                         element={<PublishBusinessPage />}
                     />
-
+                    <Route
+                        path="/profesional/negocios/:businessId"
+                        element={<BusinessManagementPage />}
+                    />
                     <Route
                         path="/profesional/negocios/:businessId/editar"
                         element={<EditBusinessPage />}
@@ -69,6 +81,10 @@ export default function App() {
                     <Route
                         path="/profesional/negocios/:businessId/servicios"
                         element={<ManageBusinessServicesPage />}
+                    />
+                    <Route
+                        path="/profesional/negocios/:businessId/servicios/:offerId"
+                        element={<ManageBusinessServiceOptionsPage />}
                     />
                     <Route
                         path="/profesional/negocios/:businessId/servicios/:offerId/imagenes"

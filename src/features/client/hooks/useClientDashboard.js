@@ -1,57 +1,84 @@
-// src/features/client/hooks/useClientDashboard.js
 import { useState, useEffect } from "react";
-// Importamos tus bases de datos ficticias centralizadas
-import { NEGOCIOS_MOCK } from "../../../mocks/negociosMock";
-import { appointmentsMock } from "../../../mocks/appointmentsMock";
+import { getActiveBusinessesRequest } from "../../../api/businessApi";
+
+// Adaptar los datos reales del backend al formato de BusinessCard.
+function normalizeBusiness(business) {
+    const categories = Array.isArray(business.categories)
+        ? business.categories
+              .map((category) =>
+                  typeof category === "string" ? category : category.name,
+              )
+              .filter(Boolean)
+        : [];
+
+    return {
+        id: business.id,
+        nombre: business.name,
+        foto: business.photoUrl,
+        categoria: categories,
+        zona: business.zone,
+        distancia: "",
+        badgeText: null,
+        calificacion: null,
+    };
+}
 
 export function useClientDashboard() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
     const [negocios, setNegocios] = useState([]);
-    const [citaAdaptada, setCitaAdaptada] = useState(null);
 
     useEffect(() => {
-        const loadDashboardData = async () => {
+        let isMounted = true;
+
+        async function loadDashboardData() {
+            setIsLoading(true);
+            setError(null);
+
             try {
-                setIsLoading(true);
-                // Simulación premium de retraso de red (700ms) 🕒
-                await new Promise((resolve) => setTimeout(resolve, 700));
+                const response = await getActiveBusinessesRequest();
 
-                // Cargamos los negocios del mock
-                setNegocios(NEGOCIOS_MOCK);
-
-                // 🔄 EL ADAPTADOR: Buscamos e hilamos la cita activa del usuario
-                const activeAppointment = appointmentsMock.find(
-                    (apt) =>
-                        apt.status === "confirmada" ||
-                        apt.status === "pendiente",
-                );
-
-                if (activeAppointment) {
-                    setCitaAdaptada({
-                        servicio: activeAppointment.serviceName,
-                        fecha: `${activeAppointment.date} · ${activeAppointment.time}`,
-                        profesional: `${activeAppointment.salonName} · ${activeAppointment.stylistName}`,
-                        urlDestino: activeAppointment.urlDestino || "/citas",
-                    });
-                } else {
-                    setCitaAdaptada(null);
+                if (!response.success || !Array.isArray(response.data)) {
+                    throw new Error(
+                        "No fue posible cargar los establecimientos.",
+                    );
                 }
 
-                setIsLoading(false);
+                const businesses = response.data.map(normalizeBusiness);
+
+                if (isMounted) {
+                    setNegocios(businesses);
+                }
             } catch (err) {
-                setError("Hubo un problema al conectar con el servidor.");
-                setIsLoading(false);
+                console.error(
+                    "Error cargando establecimientos del Dashboard:",
+                    err,
+                );
+
+                if (isMounted) {
+                    setNegocios([]);
+                    setError(
+                        err.message ||
+                            "Hubo un problema al conectar con el servidor.",
+                    );
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoading(false);
+                }
             }
-        };
+        }
 
         loadDashboardData();
+
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
-    // Entregamos las herramientas listas a la vista
     return {
         negocios,
-        citaAdaptada,
+        citaAdaptada: null,
         isLoading,
         error,
     };
