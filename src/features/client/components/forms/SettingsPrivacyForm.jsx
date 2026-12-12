@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+
 import shared from "./FormStyles.module.css";
 import styles from "./SettingsPrivacyForm.module.css";
 

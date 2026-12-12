@@ -14,7 +14,17 @@ export function useBusinessServiceOptions(businessId, offerId) {
     const [updatingAvailabilityId, setUpdatingAvailabilityId] = useState(null);
     const [error, setError] = useState("");
 
-    // Consultar alternativas comerciales.
+    // Consultar alternativas sin modificar estados.
+    const fetchOptions = useCallback(async () => {
+        const response = await getBusinessServiceOptionsRequest(
+            businessId,
+            offerId,
+        );
+
+        return response.data ?? [];
+    }, [businessId, offerId]);
+
+    // Cargar y actualizar las alternativas comerciales.
     const loadOptions = useCallback(async () => {
         if (!businessId || !offerId) {
             setOptions([]);
@@ -26,12 +36,8 @@ export function useBusinessServiceOptions(businessId, offerId) {
         setError("");
 
         try {
-            const response = await getBusinessServiceOptionsRequest(
-                businessId,
-                offerId,
-            );
-
-            setOptions(response.data || []);
+            const updatedOptions = await fetchOptions();
+            setOptions(updatedOptions);
         } catch (err) {
             setError(
                 err.message ||
@@ -40,11 +46,43 @@ export function useBusinessServiceOptions(businessId, offerId) {
         } finally {
             setIsLoading(false);
         }
-    }, [businessId, offerId]);
+    }, [businessId, offerId, fetchOptions]);
 
     useEffect(() => {
-        loadOptions();
-    }, [loadOptions]);
+        let isActive = true;
+
+        async function loadInitialOptions() {
+            if (!businessId || !offerId) {
+                return;
+            }
+
+            try {
+                const initialOptions = await fetchOptions();
+
+                if (!isActive) return;
+
+                setOptions(initialOptions);
+                setError("");
+            } catch (err) {
+                if (!isActive) return;
+
+                setError(
+                    err.message ||
+                        "No fue posible cargar las alternativas comerciales.",
+                );
+            } finally {
+                if (isActive) {
+                    setIsLoading(false);
+                }
+            }
+        }
+
+        loadInitialOptions();
+
+        return () => {
+            isActive = false;
+        };
+    }, [businessId, offerId, fetchOptions]);
 
     // Crear una alternativa comercial.
     const addOption = async (optionData) => {

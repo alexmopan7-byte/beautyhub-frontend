@@ -21,11 +21,6 @@ export function useBusinessCoverManager(business) {
 
     const previewRef = useRef(null);
 
-    // Sincronizar la portada cuando cambie el negocio recibido.
-    useEffect(() => {
-        setPhotoUrl(business?.photoUrl || null);
-    }, [business?.id, business?.photoUrl]);
-
     // Liberar la URL temporal de la vista previa.
     useEffect(() => {
         return () => {

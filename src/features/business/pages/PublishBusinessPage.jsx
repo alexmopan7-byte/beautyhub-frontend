@@ -1,3 +1,5 @@
+import { useOutletContext } from "react-router-dom";
+
 import { usePublishBusiness } from "../hooks/usePublishBusiness";
 
 import PublishBusinessForm from "../components/publish/PublishBusinessForm";
@@ -8,6 +10,8 @@ import styles from "./PublishBusinessPage.module.css";
 import shared from "./BusinessDashboardPage.module.css";
 
 export default function PublishBusinessPage() {
+    const { refreshBusinesses } = useOutletContext();
+
     const {
         formData,
         categories,
@@ -26,7 +30,7 @@ export default function PublishBusinessPage() {
         uploadSummary,
         failedImages,
         handleRetryUploads,
-    } = usePublishBusiness();
+    } = usePublishBusiness(refreshBusinesses);
 
     return (
         <form
@@ -41,18 +45,6 @@ export default function PublishBusinessPage() {
                     conocer tus servicios.
                 </p>
             </div>
-
-            {error && (
-                <div className="form-error" role="alert">
-                    {error}
-                </div>
-            )}
-
-            {success && (
-                <div className="form-success" role="status">
-                    {success}
-                </div>
-            )}
 
             <PublishBusinessForm formData={formData} onChange={handleChange} />
 
@@ -74,6 +66,18 @@ export default function PublishBusinessPage() {
                 failedImages={failedImages}
                 handleRetryUploads={handleRetryUploads}
             />
+
+            {error && (
+                <div className="form-error" role="alert">
+                    {error}
+                </div>
+            )}
+
+            {success && (
+                <div className="form-success" role="status">
+                    {success}
+                </div>
+            )}
 
             <button
                 className={`button button-primary ${styles.submitButton}`}

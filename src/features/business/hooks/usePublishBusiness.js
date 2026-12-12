@@ -16,7 +16,7 @@ const initialFormData = {
     categoryIds: [],
 };
 
-export function usePublishBusiness() {
+export function usePublishBusiness(refreshBusinesses) {
     const [formData, setFormData] = useState(initialFormData);
     const [categories, setCategories] = useState([]);
     const [isLoadingCategories, setIsLoadingCategories] = useState(true);
@@ -241,6 +241,8 @@ export function usePublishBusiness() {
             const business = response.data;
 
             setPublishedBusiness(business);
+
+            await refreshBusinesses?.();
 
             const imagesToUpload = [...selectedImages];
             const totalImages = imagesToUpload.length;

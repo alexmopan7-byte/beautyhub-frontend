@@ -103,6 +103,7 @@ export function useBusinessServices(businessId) {
                 throw new Error(
                     err.message ||
                         "No fue posible cambiar la disponibilidad del servicio.",
+                    { cause: err },
                 );
             }
         },

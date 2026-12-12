@@ -1,5 +1,5 @@
 // src/features/profiles/components/clientProfile/BeautyProfileModalContent.jsx
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 // Importamos los estilos compartidos de los formularios para mantener la coherencia visual
 import shared from "./FormStyles.module.css";
 // Importamos también los chips específicos que venían de tu diseño anterior
@@ -36,13 +36,11 @@ const AVAILABLE_SERVICES = [
 
 export function StyleHistoryForm({ beautyProfile, onSave, onClose }) {
     // 1. ESTADO LOCAL: Inicializamos los datos temporales de edición
-    const [editedProfile, setEditedProfile] = useState(null);
-
-    useEffect(() => {
-        if (beautyProfile) {
-            setEditedProfile({ ...beautyProfile });
-        }
-    }, [beautyProfile]);
+    const [editedProfile, setEditedProfile] = useState(() => ({
+        ...beautyProfile,
+        allergies: [...(beautyProfile?.allergies || [])],
+        preferredServices: [...(beautyProfile?.preferredServices || [])],
+    }));
 
     // Si los datos aún no se cargan en el estado local, no pintamos nada para evitar fallos de lectura
     if (!editedProfile) return null;

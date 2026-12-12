@@ -83,16 +83,8 @@ export default function ExplorePage() {
                                     id={negocio.id}
                                     nombre={negocio.nombre}
                                     categoria={negocio.categoria}
-                                    destacado={negocio.destacado}
                                     zona={negocio.zona}
                                     distancia={negocio.distancia}
-                                    precio={
-                                        typeof negocio.precio === "number"
-                                            ? negocio.precio.toLocaleString(
-                                                  "es-CO",
-                                              )
-                                            : negocio.precio
-                                    }
                                     badgeText={negocio.badgeText}
                                     calificacion={negocio.calificacion}
                                     foto={negocio.foto}

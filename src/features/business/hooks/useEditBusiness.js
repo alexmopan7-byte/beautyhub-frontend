@@ -16,12 +16,14 @@ const initialFormData = {
     categoryIds: [],
 };
 
-export function useEditBusiness(businessId) {
+export function useEditBusiness(businessId, refreshBusinesses) {
     const [formData, setFormData] = useState(initialFormData);
     const [categories, setCategories] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(Boolean(businessId));
+    const [error, setError] = useState(
+        businessId ? "" : "No se proporcionó el identificador del negocio.",
+    );
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
     useEffect(() => {
@@ -74,9 +76,6 @@ export function useEditBusiness(businessId) {
 
         if (businessId) {
             loadData();
-        } else {
-            setError("No se proporcionó el identificador del negocio.");
-            setIsLoading(false);
         }
 
         return () => {
@@ -142,6 +141,8 @@ export function useEditBusiness(businessId) {
             setSuccess(
                 response.message || "El negocio se actualizó correctamente.",
             );
+
+            await refreshBusinesses?.();
         } catch (err) {
             setError(err.message || "No fue posible actualizar el negocio.");
         } finally {

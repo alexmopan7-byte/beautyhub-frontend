@@ -9,11 +9,9 @@ export default function BusinessCard({
     foto,
     nombre,
     categoria,
-    destacado,
     calificacion,
     zona,
     distancia,
-    precio,
     badgeText,
 }) {
     const [imageError, setImageError] = useState(false);

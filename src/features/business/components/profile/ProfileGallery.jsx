@@ -9,12 +9,10 @@ export default function ProfileGallery({ images, businessName, className }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-    if (!images || images.length === 0) {
-        return null;
-    }
+    const galleryImages = Array.isArray(images) ? images : [];
 
-    const visibleImages = images.slice(0, 6);
-    const remainingImages = images.length - 6;
+    const visibleImages = galleryImages.slice(0, 6);
+    const remainingImages = galleryImages.length - 6;
 
     function openImage(index) {
         setActiveImageIndex(index);
@@ -22,16 +20,18 @@ export default function ProfileGallery({ images, businessName, className }) {
     }
 
     useEffect(() => {
-        if (!isModalOpen) return;
+        if (!isModalOpen || galleryImages.length === 0) return;
 
         function handleKeyDown(event) {
             if (event.key === "ArrowRight") {
-                setActiveImageIndex((current) => (current + 1) % images.length);
+                setActiveImageIndex(
+                    (current) => (current + 1) % galleryImages.length,
+                );
             }
 
             if (event.key === "ArrowLeft") {
                 setActiveImageIndex((current) =>
-                    current === 0 ? images.length - 1 : current - 1,
+                    current === 0 ? galleryImages.length - 1 : current - 1,
                 );
             }
 
@@ -45,7 +45,12 @@ export default function ProfileGallery({ images, businessName, className }) {
         return () => {
             window.removeEventListener("keydown", handleKeyDown);
         };
-    }, [isModalOpen, images.length]);
+    }, [isModalOpen, galleryImages.length]);
+
+    // El retorno condicional ahora está después de todos los Hooks.
+    if (galleryImages.length === 0) {
+        return null;
+    }
 
     return (
         <section className={className}>
@@ -93,7 +98,7 @@ export default function ProfileGallery({ images, businessName, className }) {
             >
                 <div className={styles.viewer}>
                     <img
-                        src={images[activeImageIndex].imageUrl}
+                        src={galleryImages[activeImageIndex].imageUrl}
                         alt={`Fotografía ${activeImageIndex + 1} de ${businessName}`}
                         className={styles.viewerImage}
                     />
@@ -104,7 +109,7 @@ export default function ProfileGallery({ images, businessName, className }) {
                             onClick={() =>
                                 setActiveImageIndex((current) =>
                                     current === 0
-                                        ? images.length - 1
+                                        ? galleryImages.length - 1
                                         : current - 1,
                                 )
                             }
@@ -116,14 +121,15 @@ export default function ProfileGallery({ images, businessName, className }) {
                         </button>
 
                         <span className={styles.imageCounter}>
-                            {activeImageIndex + 1} / {images.length}
+                            {activeImageIndex + 1} / {galleryImages.length}
                         </span>
 
                         <button
                             type="button"
                             onClick={() =>
                                 setActiveImageIndex(
-                                    (current) => (current + 1) % images.length,
+                                    (current) =>
+                                        (current + 1) % galleryImages.length,
                                 )
                             }
                             aria-label="Fotografía siguiente"

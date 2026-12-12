@@ -1,10 +1,9 @@
 // src/layout/components/NotificationButton.jsx
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bell } from "lucide-react";
 import { notificationsMock } from "../../../../mocks/notificationsMock"; // Importamos el mock dinámico
 
-import shared from "./headerGlobal.module.css"; // Reutilizamos los estilos del botón de perfil
 import styles from "./NotificationButton.module.css";
 
 export function NotificationButton() {

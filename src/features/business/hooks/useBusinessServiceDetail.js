@@ -9,9 +9,12 @@ import { getBusinessServiceImagesRequest } from "../api/businessServiceImageApi"
 export function useBusinessServiceDetail(businessId, offerId) {
     const [business, setBusiness] = useState(null);
     const [service, setService] = useState(null);
-
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(Boolean(businessId && offerId));
+    const [error, setError] = useState(
+        businessId && offerId
+            ? ""
+            : "No se indicó el servicio que deseas consultar.",
+    );
     const [imagesError, setImagesError] = useState("");
 
     useEffect(() => {
@@ -93,9 +96,6 @@ export function useBusinessServiceDetail(businessId, offerId) {
 
         if (businessId && offerId) {
             loadServiceDetail();
-        } else {
-            setError("No se indicó el servicio que deseas consultar.");
-            setIsLoading(false);
         }
 
         return () => {

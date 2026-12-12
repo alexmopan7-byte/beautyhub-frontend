@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useParams, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
@@ -23,6 +23,7 @@ function formatPrice(price) {
 
 export default function BusinessServiceDetailPage() {
     const { businessId, offerId } = useParams();
+
     const location = useLocation();
 
     const returnToExplore =
@@ -33,12 +34,20 @@ export default function BusinessServiceDetailPage() {
     const { business, service, isLoading, error, imagesError } =
         useBusinessServiceDetail(businessId, offerId);
 
-    const [selectedOptionId, setSelectedOptionId] = useState(null);
+    const [selection, setSelection] = useState({
+        offerId,
+        optionId: null,
+    });
 
-    // Restablecer la selección cuando se visita otro servicio.
-    useEffect(() => {
-        setSelectedOptionId(null);
-    }, [offerId]);
+    const selectedOptionId =
+        selection.offerId === offerId ? selection.optionId : null;
+
+    const handleSelectOption = (optionId) => {
+        setSelection({
+            offerId,
+            optionId,
+        });
+    };
 
     if (isLoading) {
         return <LoadingState message="Cargando detalles del servicio..." />;
@@ -94,7 +103,7 @@ export default function BusinessServiceDetailPage() {
                             service={service}
                             options={availableOptions}
                             selectedOptionId={selectedOption?.id ?? null}
-                            onSelect={setSelectedOptionId}
+                            onSelect={handleSelectOption}
                         />
 
                         <div className={styles.content}>

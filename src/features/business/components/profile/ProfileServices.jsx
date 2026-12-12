@@ -24,7 +24,7 @@ export default function ProfileServices({
     const [canScrollPrev, setCanScrollPrev] = useState(false);
     const [canScrollNext, setCanScrollNext] = useState(false);
 
-    const availableServices = services ?? [];
+    const availableServices = useMemo(() => services ?? [], [services]);
 
     // Agrupar los servicios disponibles por categoría.
     const categories = useMemo(() => {

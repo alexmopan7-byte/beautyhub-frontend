@@ -13,10 +13,12 @@ export function useBusinessGalleryManager(businessId) {
     const [images, setImages] = useState([]);
     const [selectedImages, setSelectedImages] = useState([]);
     const [failedImages, setFailedImages] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(Boolean(businessId));
     const [isUploading, setIsUploading] = useState(false);
     const [deletingImageId, setDeletingImageId] = useState(null);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(
+        businessId ? "" : "No se indicó el negocio que deseas administrar.",
+    );
     const [galleryError, setGalleryError] = useState("");
     const [success, setSuccess] = useState("");
     const [uploadProgress, setUploadProgress] = useState({
@@ -25,19 +27,24 @@ export function useBusinessGalleryManager(businessId) {
     });
 
     // Cargar las fotografías que ya están guardadas.
-    const loadImages = useCallback(async () => {
-        if (!businessId) {
-            setError("No se indicó el negocio que deseas administrar.");
-            setIsLoading(false);
-            return;
-        }
+    // Consultar las fotografías guardadas del negocio.
+    const fetchImages = useCallback(async () => {
+        if (!businessId) return [];
 
-        setIsLoading(true);
-        setError("");
+        const response = await getBusinessImagesRequest(businessId);
+
+        return response.data ?? [];
+    }, [businessId]);
+
+    // Actualizar la galería después de una subida.
+    const loadImages = useCallback(async () => {
+        if (!businessId) return;
 
         try {
-            const response = await getBusinessImagesRequest(businessId);
-            setImages(response.data ?? []);
+            const updatedImages = await fetchImages();
+
+            setImages(updatedImages);
+            setError("");
         } catch (err) {
             setError(
                 err.message || "No fue posible cargar la galería del negocio.",
@@ -45,11 +52,42 @@ export function useBusinessGalleryManager(businessId) {
         } finally {
             setIsLoading(false);
         }
-    }, [businessId]);
+    }, [businessId, fetchImages]);
 
+    // Cargar las fotografías al entrar o cambiar de negocio.
     useEffect(() => {
-        loadImages();
-    }, [loadImages]);
+        let isActive = true;
+
+        async function loadInitialImages() {
+            if (!businessId) return;
+
+            try {
+                const initialImages = await fetchImages();
+
+                if (!isActive) return;
+
+                setImages(initialImages);
+                setError("");
+            } catch (err) {
+                if (!isActive) return;
+
+                setError(
+                    err.message ||
+                        "No fue posible cargar la galería del negocio.",
+                );
+            } finally {
+                if (isActive) {
+                    setIsLoading(false);
+                }
+            }
+        }
+
+        loadInitialImages();
+
+        return () => {
+            isActive = false;
+        };
+    }, [businessId, fetchImages]);
 
     // Validar las fotografías seleccionadas.
     const handleImageChange = useCallback((event) => {

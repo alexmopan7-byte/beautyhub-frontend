@@ -16,8 +16,7 @@ export default function DashboardMyBusinessCard({ business }) {
 
     return (
         <article className={styles.card}>
-            <BusinessCoverManager business={business} />
-
+            <BusinessCoverManager key={business.id} business={business} />
             <div className={styles.cardHeader}>
                 <h2>{business.name}</h2>
 

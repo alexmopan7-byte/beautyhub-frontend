@@ -288,28 +288,20 @@ export function useExplore() {
 
     // Busca servicios cuando existe un término de búsqueda.
     useEffect(() => {
-        if (activeMode !== "services") {
-            setServiceResults([]);
-            setIsSearching(false);
-            setSearchError("");
-            return;
-        }
+        if (activeMode !== "services") return;
 
         const query = searchQuery.trim();
 
-        if (!query && !activeCategory) {
-            setServiceResults([]);
-            setIsSearching(false);
-            setSearchError("");
-            return;
-        }
+        if (!query && !activeCategory) return;
 
         let isCurrentSearch = true;
 
-        setIsSearching(true);
-        setSearchError("");
-
         const timeoutId = setTimeout(async () => {
+            if (!isCurrentSearch) return;
+
+            setIsSearching(true);
+            setSearchError("");
+
             try {
                 const response = await searchPublicBusinessServicesRequest(
                     query,
@@ -367,12 +359,16 @@ export function useExplore() {
     const activeCategories =
         activeMode === "businesses" ? businessCategories : serviceCategories;
 
+    const hasServiceSearch =
+        activeMode === "services" &&
+        Boolean(searchQuery.trim() || activeCategory);
+
     return {
         activeMode,
         setActiveMode: handleModeChange,
 
         filteredSalons,
-        serviceResults,
+        serviceResults: hasServiceSearch ? serviceResults : [],
 
         searchQuery,
         setSearchQuery: handleSearchChange,
@@ -383,9 +379,9 @@ export function useExplore() {
         activeCategories,
 
         isLoading,
-        isSearching,
+        isSearching: hasServiceSearch && isSearching,
 
         error,
-        searchError,
+        searchError: hasServiceSearch ? searchError : "",
     };
 }

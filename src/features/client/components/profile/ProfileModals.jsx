@@ -68,6 +68,11 @@ export default function ProfileModals({
                 title="Mi Historial de Estilo"
             >
                 <StyleHistoryForm
+                    key={
+                        activeModal === "estilo"
+                            ? "estilo-abierto"
+                            : "estilo-cerrado"
+                    }
                     beautyProfile={profileData.beautyProfile}
                     onClose={closeModal}
                     onSave={(newEstilo) =>

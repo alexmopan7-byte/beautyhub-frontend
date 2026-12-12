@@ -3,8 +3,6 @@ import { useState } from "react";
 import { useServiceCatalog } from "../../hooks/useServiceCatalog";
 import { useCreateBusinessService } from "../../hooks/useCreateBusinessService";
 
-import styles from "./ManageBusinessServiceForm.module.css";
-
 export default function ManageBusinessServiceForm({
     businessId,
     onServiceCreated,

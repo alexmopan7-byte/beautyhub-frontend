@@ -51,8 +51,6 @@ export default function ManageBusinessServiceOptionsPage() {
     const [formError, setFormError] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
 
-    const isLoading = isLoadingServices || isLoadingOptions;
-
     function resetForm() {
         setFormData(initialForm);
         setEditingOptionId(null);

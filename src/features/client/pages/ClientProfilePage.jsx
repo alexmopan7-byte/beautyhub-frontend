@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useLocation } from "react-router-dom";
 // Hooks
 import { useLogout } from "../hooks/useLogout";
@@ -18,19 +18,35 @@ export default function ClientProfile() {
     const { profileData, isLoading, error, setProfileData } =
         useClientProfile();
 
-    // Estado central de los modales
-    const [activeModal, setActiveModal] = useState(null);
-
     // Escuchar órdenes provenientes del Header
     const location = useLocation();
 
-    useEffect(() => {
-        if (location.state?.openModal) {
-            setActiveModal(location.state.openModal);
+    // Estado central de los modales
+    // Estado central de los modales, asociado a cada navegación.
+    const [modalState, setModalState] = useState(() => ({
+        locationKey: location.key,
+        value: location.state?.openModal ?? null,
+    }));
 
-            window.history.replaceState({}, document.title);
-        }
-    }, [location]);
+    const activeModal =
+        modalState.locationKey === location.key
+            ? modalState.value
+            : (location.state?.openModal ?? null);
+
+    const setActiveModal = (value) => {
+        setModalState((previous) => {
+            const currentValue =
+                previous.locationKey === location.key
+                    ? previous.value
+                    : (location.state?.openModal ?? null);
+
+            return {
+                locationKey: location.key,
+                value:
+                    typeof value === "function" ? value(currentValue) : value,
+            };
+        });
+    };
 
     // Menús del perfil
     const { accountMenu, experienceMenu, supportMenu } = useProfileMenu({

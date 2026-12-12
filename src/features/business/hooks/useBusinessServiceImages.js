@@ -20,59 +20,91 @@ export function useBusinessServiceImages(businessId, offerId) {
     // CARGAR IMÁGENES
     // =====================================================
 
+    // Consulta las imágenes sin modificar estados.
+    const fetchImages = useCallback(async () => {
+        const response = await getBusinessServiceImagesRequest(
+            businessId,
+            offerId,
+        );
+
+        return response.data ?? [];
+    }, [businessId, offerId]);
+
+    // Carga y actualiza la galería.
     const loadImages = useCallback(async () => {
-        // Invalida cualquier solicitud anterior si faltan identificadores.
         if (!businessId || !offerId) {
             requestIdRef.current += 1;
-
             setImages([]);
             setError("");
             setIsLoading(false);
-
             return;
         }
 
-        // Cada solicitud obtiene un identificador único.
         const requestId = ++requestIdRef.current;
 
         setIsLoading(true);
         setError("");
 
         try {
-            const response = await getBusinessServiceImagesRequest(
-                businessId,
-                offerId,
-            );
+            const updatedImages = await fetchImages();
 
-            // Evita actualizar el estado con respuestas antiguas.
             if (requestId !== requestIdRef.current) return;
 
-            setImages(response.data || []);
+            setImages(updatedImages);
         } catch (err) {
             if (requestId !== requestIdRef.current) return;
 
             setError(err.message || "No fue posible cargar las imágenes.");
         } finally {
-            // Solo la solicitud vigente puede finalizar la carga.
             if (requestId === requestIdRef.current) {
                 setIsLoading(false);
             }
         }
-    }, [businessId, offerId]);
+    }, [businessId, offerId, fetchImages]);
 
     // =====================================================
     // CARGA AUTOMÁTICA Y LIMPIEZA
     // =====================================================
 
     useEffect(() => {
-        loadImages();
+        let isActive = true;
+
+        async function loadInitialImages() {
+            if (!businessId || !offerId) {
+                requestIdRef.current += 1;
+                setImages([]);
+                setError("");
+                setIsLoading(false);
+                return;
+            }
+
+            const requestId = ++requestIdRef.current;
+
+            try {
+                const initialImages = await fetchImages();
+
+                if (!isActive || requestId !== requestIdRef.current) return;
+
+                setImages(initialImages);
+                setError("");
+            } catch (err) {
+                if (!isActive || requestId !== requestIdRef.current) return;
+
+                setError(err.message || "No fue posible cargar las imágenes.");
+            } finally {
+                if (isActive && requestId === requestIdRef.current) {
+                    setIsLoading(false);
+                }
+            }
+        }
+
+        loadInitialImages();
 
         return () => {
-            // Invalida solicitudes pendientes al cambiar de oferta
-            // o desmontar el componente.
+            isActive = false;
             requestIdRef.current += 1;
         };
-    }, [loadImages]);
+    }, [businessId, offerId, fetchImages]);
 
     // =====================================================
     // SUBIR IMAGEN
@@ -90,8 +122,6 @@ export function useBusinessServiceImages(businessId, offerId) {
             );
 
             await loadImages();
-        } catch (err) {
-            throw err;
         } finally {
             setIsUploading(false);
         }
@@ -113,8 +143,6 @@ export function useBusinessServiceImages(businessId, offerId) {
             );
 
             await loadImages();
-        } catch (err) {
-            throw err;
         } finally {
             setDeletingImageId(null);
         }

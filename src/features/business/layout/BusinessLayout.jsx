@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
     Link,
     NavLink,
@@ -200,11 +200,20 @@ function ProfessionalNavigation({
 export function BusinessLayout() {
     const { businessId } = useParams();
 
-    const { businesses, isLoading, error } = useMyBusinesses();
+    const { businesses, isLoading, error, refreshBusinesses } =
+        useMyBusinesses();
 
     const navigate = useNavigate();
 
     const { pathname } = useLocation();
+
+    useLayoutEffect(() => {
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "instant",
+        });
+    }, [pathname]);
 
     const currentBusiness =
         businesses.find((business) => business.id === businessId) ?? null;
@@ -392,6 +401,7 @@ export function BusinessLayout() {
                             isLoading,
                             error,
                             currentBusiness,
+                            refreshBusinesses,
                         }}
                     />
                 </main>

@@ -1,88 +1,126 @@
-import { useEffect, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useAuth } from "../../auth/hooks/useAuth";
 
+function createBaseProfile(user) {
+    const createdAt = user.createdAt ? new Date(user.createdAt) : null;
+
+    const joinedDate =
+        createdAt && !Number.isNaN(createdAt.getTime())
+            ? createdAt.toLocaleDateString("es-CO", {
+                  month: "long",
+                  year: "numeric",
+              })
+            : "";
+
+    return {
+        id: user.id,
+        personalInfo: {
+            firstName: user.firstName ?? "",
+            lastName: user.lastName ?? "",
+            email: user.email ?? "",
+            phone: user.phone ?? "",
+            avatarUrl: null,
+            location: "",
+            joinedDate,
+        },
+        reputation: {
+            averageRating: 0,
+            totalReviewsReceived: 0,
+            tags: [],
+        },
+        loyaltyProgram: {
+            currentPoints: 0,
+            pointsToNextTier: 0,
+            currentTier: "Sin nivel",
+            nextTier: "",
+            cashEquivalent: 0,
+            progressPercentage: 0,
+        },
+        paymentMethods: [],
+        paymentReceipts: [],
+        favoriteSalons: [],
+        favoritesCount: {
+            salons: 0,
+            stylists: 0,
+        },
+        beautyProfile: {
+            hairType: "",
+            skinType: "",
+            allergies: [],
+            preferredServices: [],
+        },
+        settings: {
+            pushNotifications: false,
+            whatsappReminders: false,
+            marketingEmails: false,
+        },
+    };
+}
+
+function mergeProfileData(user, localData) {
+    const baseProfile = createBaseProfile(user);
+
+    if (!localData) return baseProfile;
+
+    return {
+        ...baseProfile,
+        ...localData,
+        personalInfo: {
+            ...baseProfile.personalInfo,
+            ...localData.personalInfo,
+            firstName: baseProfile.personalInfo.firstName,
+            lastName: baseProfile.personalInfo.lastName,
+            email: baseProfile.personalInfo.email,
+            phone: baseProfile.personalInfo.phone,
+            joinedDate: baseProfile.personalInfo.joinedDate,
+        },
+    };
+}
+
 export function useClientProfile() {
-    // Obtener el usuario y el estado de carga de autenticación
     const { user, isLoading: isAuthLoading } = useAuth();
 
-    const [profileData, setProfileData] = useState(null);
-    const [error, setError] = useState(null);
+    const [localProfile, setLocalProfile] = useState(null);
 
-    useEffect(() => {
-        if (isAuthLoading) return;
+    const profileData = useMemo(() => {
+        if (!user) return null;
 
-        if (!user) {
-            setProfileData(null);
-            setError(null);
-            return;
-        }
+        const localData =
+            localProfile?.userId === user.id ? localProfile.data : null;
 
-        const createdAt = user.createdAt ? new Date(user.createdAt) : null;
+        return mergeProfileData(user, localData);
+    }, [user, localProfile]);
 
-        const joinedDate =
-            createdAt && !Number.isNaN(createdAt.getTime())
-                ? createdAt.toLocaleDateString("es-CO", {
-                      month: "long",
-                      year: "numeric",
-                  })
-                : "";
+    const setProfileData = useCallback(
+        (updater) => {
+            if (!user) return;
 
-        setProfileData((previousProfile) => ({
-            ...previousProfile,
-            id: user.id,
-            personalInfo: {
-                ...previousProfile?.personalInfo,
-                firstName: user.firstName ?? "",
-                lastName: user.lastName ?? "",
-                email: user.email ?? "",
-                phone: user.phone ?? "",
-                avatarUrl: previousProfile?.personalInfo?.avatarUrl ?? null,
-                location: previousProfile?.personalInfo?.location ?? "",
-                joinedDate,
-            },
-            reputation: previousProfile?.reputation ?? {
-                averageRating: 0,
-                totalReviewsReceived: 0,
-                tags: [],
-            },
-            loyaltyProgram: previousProfile?.loyaltyProgram ?? {
-                currentPoints: 0,
-                pointsToNextTier: 0,
-                currentTier: "Sin nivel",
-                nextTier: "",
-                cashEquivalent: 0,
-                progressPercentage: 0,
-            },
-            paymentMethods: previousProfile?.paymentMethods ?? [],
-            paymentReceipts: previousProfile?.paymentReceipts ?? [],
-            favoriteSalons: previousProfile?.favoriteSalons ?? [],
-            favoritesCount: previousProfile?.favoritesCount ?? {
-                salons: 0,
-                stylists: 0,
-            },
-            beautyProfile: previousProfile?.beautyProfile ?? {
-                hairType: "",
-                skinType: "",
-                allergies: [],
-                preferredServices: [],
-            },
-            settings: previousProfile?.settings ?? {
-                pushNotifications: false,
-                whatsappReminders: false,
-                marketingEmails: false,
-            },
-        }));
+            setLocalProfile((previousLocalProfile) => {
+                const localData =
+                    previousLocalProfile?.userId === user.id
+                        ? previousLocalProfile.data
+                        : null;
 
-        setError(null);
-    }, [user, isAuthLoading]);
+                const currentProfile = mergeProfileData(user, localData);
 
-    // Mantener la carga activa mientras se prepara el perfil.
-    const isLoading = isAuthLoading || (Boolean(user) && profileData === null);
+                const updatedProfile =
+                    typeof updater === "function"
+                        ? updater(currentProfile)
+                        : updater;
+
+                return {
+                    userId: user.id,
+                    data: updatedProfile,
+                };
+            });
+        },
+        [user],
+    );
 
     return {
         setProfileData,
         profileData,
-        isLoading,
-        error,
+        isLoading: isAuthLoading,
+        error: null,
     };
 }

@@ -2,7 +2,7 @@ import { CreditCard } from "lucide-react";
 import shared from "./FormStyles.module.css";
 import style from "./PaymentMethodsForm.module.css";
 
-export function PaymentMethodsForm({ cards, onClose }) {
+export function PaymentMethodsForm({ cards }) {
     return (
         <div className={shared.formContainer}>
             {cards.map((card) => (

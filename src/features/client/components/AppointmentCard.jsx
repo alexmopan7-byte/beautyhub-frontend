@@ -3,7 +3,7 @@ import { Calendar, Clock, User2, MapPin } from "lucide-react";
 import styles from "./AppointmentCard.module.css";
 import shared from "../../client/components/forms/FormStyles.module.css";
 
-export function AppointmentCard({ apt, activeTab, sharedStyles }) {
+export function AppointmentCard({ apt, activeTab }) {
     const getBadgeClass = (status) => {
         if (status === "confirmada") return styles.badgeConfirmada;
         if (status === "pendiente") return styles.badgePendiente;

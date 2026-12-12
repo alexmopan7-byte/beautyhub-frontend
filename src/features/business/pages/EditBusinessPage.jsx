@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useOutletContext, useParams } from "react-router-dom";
 
 import { useEditBusiness } from "../hooks/useEditBusiness";
 
@@ -10,6 +10,8 @@ import dashboard from "./BusinessDashboardPage.module.css";
 export default function EditBusinessPage() {
     const { businessId } = useParams();
 
+    const { refreshBusinesses } = useOutletContext();
+
     const {
         formData,
         categories,
@@ -20,7 +22,7 @@ export default function EditBusinessPage() {
         handleChange,
         handleCategoryChange,
         handleSubmit,
-    } = useEditBusiness(businessId);
+    } = useEditBusiness(businessId, refreshBusinesses);
 
     if (isLoading) {
         return <p className="form-hint">Cargando información del negocio...</p>;
@@ -36,6 +38,17 @@ export default function EditBusinessPage() {
                 </p>
             </div>
 
+            <PublishBusinessForm formData={formData} onChange={handleChange} />
+
+            <PublishBusinessCategoriesForm
+                categories={categories}
+                isLoadingCategories={false}
+                categoryIds={formData.categoryIds}
+                onCategoryChange={handleCategoryChange}
+                maxCategories={5}
+                description="Selecciona entre 1 y 5 categorías. *"
+            />
+
             {error && (
                 <p className="form-error" role="alert">
                     {error}
@@ -47,17 +60,6 @@ export default function EditBusinessPage() {
                     {success}
                 </p>
             )}
-
-            <PublishBusinessForm formData={formData} onChange={handleChange} />
-
-            <PublishBusinessCategoriesForm
-                categories={categories}
-                isLoadingCategories={false}
-                categoryIds={formData.categoryIds}
-                onCategoryChange={handleCategoryChange}
-                maxCategories={5}
-                description="Selecciona entre 1 y 5 categorías. *"
-            />
 
             <button
                 className="button button-primary"

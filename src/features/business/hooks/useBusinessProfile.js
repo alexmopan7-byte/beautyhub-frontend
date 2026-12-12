@@ -12,8 +12,10 @@ export function useBusinessProfile(businessId) {
     const [business, setBusiness] = useState(null);
     const [images, setImages] = useState([]);
     const [services, setServices] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(Boolean(businessId));
+    const [error, setError] = useState(
+        businessId ? "" : "No se indicó el negocio que deseas consultar.",
+    );
     const [servicesError, setServicesError] = useState("");
 
     useEffect(() => {
@@ -99,9 +101,6 @@ export function useBusinessProfile(businessId) {
 
         if (businessId) {
             loadBusiness();
-        } else {
-            setError("No se indicó el negocio que deseas consultar.");
-            setIsLoading(false);
         }
 
         return () => {
